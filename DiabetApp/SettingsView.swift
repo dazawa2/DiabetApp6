@@ -88,9 +88,9 @@ struct SettingsView: View {
                     .fill(Theme.iconChip)
                     .frame(width: 32, height: 32)
                     .overlay(
-                        Text(AppLanguages.flag(for: lang.code))
-                            .font(.system(size: 20))
+                        FlagImage(countryCode: AppLanguages.countryCode(for: lang.code), size: 18)
                     )
+                    .clipped()
                 Text(lang.t("language"))
                     .font(.system(size: 17))
                     .foregroundStyle(Theme.textPrimary)

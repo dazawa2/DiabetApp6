@@ -1,11 +1,11 @@
-name: GlucoGuide
+name: DiabetApp
 options:
   bundleIdPrefix: com.superapp
   developmentLanguage: en
 
 settings:
   base:
-    PRODUCT_NAME: GlucoGuide
+    PRODUCT_NAME: DiabetApp
     SWIFT_VERSION: 6.0
     MARKETING_VERSION: 1.0
     CURRENT_PROJECT_VERSION: 1
@@ -17,17 +17,17 @@ settings:
     DEVELOPMENT_TEAM: HYG857Z4NU
 
 targets:
-  GlucoGuide:
+  DiabetApp:
     type: application
     platform: iOS
     deploymentTarget: '17.0'
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.superapp.glucoguide
+        PRODUCT_BUNDLE_IDENTIFIER: com.superapp.diabetapp
     sources:
-      - path: GlucoGuide
+      - path: DiabetApp
     info:
-      path: GlucoGuide/Info.plist
+      path: DiabetApp/Info.plist
       properties:
         CFBundleDevelopmentRegion: $(DEVELOPMENT_LANGUAGE)
         CFBundleDisplayName: $(PRODUCT_NAME)
@@ -56,10 +56,10 @@ targets:
     dependencies: []
 
 schemes:
-  GlucoGuide:
+  DiabetApp:
     build:
       targets:
-        GlucoGuide: all
+        DiabetApp: all
     run:
       config: Debug
     archive:

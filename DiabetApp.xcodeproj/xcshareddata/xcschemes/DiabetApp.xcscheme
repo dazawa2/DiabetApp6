@@ -15,10 +15,10 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "916981FA8132E4DEDD70374C"
-               BuildableName = "GlucoGuide.app"
-               BlueprintName = "GlucoGuide"
-               ReferencedContainer = "container:GlucoGuide.xcodeproj">
+               BlueprintIdentifier = "4CC8EE3435DBCE11FCC4DD27"
+               BuildableName = "DiabetApp.app"
+               BlueprintName = "DiabetApp"
+               ReferencedContainer = "container:DiabetApp.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -32,10 +32,10 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "916981FA8132E4DEDD70374C"
-            BuildableName = "GlucoGuide.app"
-            BlueprintName = "GlucoGuide"
-            ReferencedContainer = "container:GlucoGuide.xcodeproj">
+            BlueprintIdentifier = "4CC8EE3435DBCE11FCC4DD27"
+            BuildableName = "DiabetApp.app"
+            BlueprintName = "DiabetApp"
+            ReferencedContainer = "container:DiabetApp.xcodeproj">
          </BuildableReference>
       </MacroExpansion>
       <Testables>
@@ -55,10 +55,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "916981FA8132E4DEDD70374C"
-            BuildableName = "GlucoGuide.app"
-            BlueprintName = "GlucoGuide"
-            ReferencedContainer = "container:GlucoGuide.xcodeproj">
+            BlueprintIdentifier = "4CC8EE3435DBCE11FCC4DD27"
+            BuildableName = "DiabetApp.app"
+            BlueprintName = "DiabetApp"
+            ReferencedContainer = "container:DiabetApp.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
       <CommandLineArguments>
@@ -74,10 +74,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "916981FA8132E4DEDD70374C"
-            BuildableName = "GlucoGuide.app"
-            BlueprintName = "GlucoGuide"
-            ReferencedContainer = "container:GlucoGuide.xcodeproj">
+            BlueprintIdentifier = "4CC8EE3435DBCE11FCC4DD27"
+            BuildableName = "DiabetApp.app"
+            BlueprintName = "DiabetApp"
+            ReferencedContainer = "container:DiabetApp.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>
