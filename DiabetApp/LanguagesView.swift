@@ -42,54 +42,24 @@ enum AppLanguages {
         all.first(where: { $0.id == id })?.countryCode ?? "ru"
     }
 
-    /// flagcdn.com PNG URL for 2x resolution flag image
-    static func flagURL(countryCode: String) -> URL? {
-        URL(string: "https://flagcdn.com/64x48/\(countryCode).png")
+    /// Maps country code to emoji flag — no network required
+    static func emojiFlag(countryCode: String) -> String {
+        countryCode.uppercased().unicodeScalars.compactMap {
+            Unicode.Scalar(0x1F1E6 + ($0.value - 65))
+        }.map(String.init).joined()
     }
 }
 
-// MARK: - Flag image view (CDN + emoji fallback)
+// MARK: - Flag image view (emoji, no network)
 
 struct FlagImage: View {
     let countryCode: String
     let size: CGFloat
 
-    private var flagURL: URL? { AppLanguages.flagURL(countryCode: countryCode) }
-
     var body: some View {
-        ZStack {
-            if let url = flagURL {
-                AsyncImage(url: url) { phase in
-                    switch phase {
-                    case .success(let image):
-                        image
-                            .resizable()
-                            .scaledToFill()
-                            .clipShape(RoundedRectangle(cornerRadius: size * 0.15))
-                    case .failure, .empty:
-                        emojiFallback
-                    @unknown default:
-                        emojiFallback
-                    }
-                }
-            } else {
-                emojiFallback
-            }
-        }
-        .frame(width: size * 1.33, height: size)
-        .shadow(color: .black.opacity(0.12), radius: 2, x: 0, y: 1)
-    }
-
-    private var emojiFallback: some View {
-        Text(emojiFlag(countryCode))
-            .font(.system(size: size * 0.7))
-    }
-
-    private func emojiFlag(_ code: String) -> String {
-        code.uppercased().unicodeScalars.reduce("") { result, scalar in
-            guard let base = Unicode.Scalar(0x1F1E6 + (scalar.value - 65)) else { return result }
-            return result + String(base)
-        }
+        Text(AppLanguages.emojiFlag(countryCode: countryCode))
+            .font(.system(size: size * 0.85))
+            .frame(width: size * 1.33, height: size)
     }
 }
 
