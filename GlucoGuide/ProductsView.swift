@@ -22,7 +22,15 @@ struct ProductsView: View {
                 Theme.appBackground.ignoresSafeArea()
                 mainContent
             }
-            .navigationBarHidden(true)
+            .navigationTitle("Продукты")
+            .navigationBarTitleDisplayMode(.large)
+            .toolbar {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Text("\(store.products.count) продуктов")
+                        .font(.system(size: 13))
+                        .foregroundStyle(Theme.textSecondary)
+                }
+            }
         }
         .sheet(isPresented: $showingFilter) {
             NutritionFilterView(filter: $filter)
@@ -56,7 +64,6 @@ struct ProductsView: View {
     private var scrollContent: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
-                headerRow
                 searchAndFilterRow
                 if filter.isActive { activeFilterBanner }
                 if store.errorMessage != nil { errorBanner }
@@ -71,19 +78,7 @@ struct ProductsView: View {
         .refreshable { await store.reload() }
     }
 
-    // MARK: - Header & Search
-
-    private var headerRow: some View {
-        HStack {
-            Text("Продукты")
-                .font(.system(size: 28, weight: .bold))
-                .foregroundStyle(Theme.textPrimary)
-            Spacer()
-            Text("\(store.products.count) продуктов")
-                .font(.system(size: 13))
-                .foregroundStyle(Theme.textSecondary)
-        }
-    }
+    // MARK: - Search
 
     private var searchAndFilterRow: some View {
         HStack(spacing: 10) {
