@@ -2,6 +2,7 @@ import SwiftUI
 
 struct FavoritesView: View {
     private let items = FavoriteItem.sample
+    @ObservedObject private var lang = Lang.shared
 
     var body: some View {
         NavigationStack {
@@ -18,7 +19,7 @@ struct FavoritesView: View {
                     .padding(.bottom, 24)
                 }
             }
-            .navigationTitle("Избранное")
+            .navigationTitle(lang.t("tabFavorites"))
             .navigationBarTitleDisplayMode(.large)
         }
     }

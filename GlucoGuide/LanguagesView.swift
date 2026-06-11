@@ -36,7 +36,7 @@ enum AppLanguages {
 }
 
 struct LanguagesView: View {
-    @AppStorage("appLanguage") private var selectedLanguage = "ru"
+    @ObservedObject private var lang = Lang.shared
 
     var body: some View {
         ZStack {
@@ -48,7 +48,7 @@ struct LanguagesView: View {
                     .padding(.bottom, 24)
             }
         }
-        .navigationTitle("Язык")
+        .navigationTitle(lang.t("language"))
         .navigationBarTitleDisplayMode(.large)
     }
 
@@ -67,9 +67,9 @@ struct LanguagesView: View {
     }
 
     private func languageRow(_ language: AppLanguage) -> some View {
-        let isSelected = selectedLanguage == language.id
+        let isSelected = lang.code == language.id
         return Button {
-            withAnimation(.easeInOut(duration: 0.15)) { selectedLanguage = language.id }
+            withAnimation(.easeInOut(duration: 0.15)) { lang.code = language.id }
         } label: {
             HStack(spacing: 14) {
                 Text(language.flag).font(.system(size: 26))

@@ -5,6 +5,7 @@ import SwiftUI
 struct ProductDetailView: View {
     let product: Product
     @Environment(\.dismiss) private var dismiss
+    @ObservedObject private var lang = Lang.shared
 
     var body: some View {
         ZStack {
@@ -46,7 +47,7 @@ struct ProductDetailView: View {
                     Text(product.name)
                         .font(.system(size: 28, weight: .bold))
                         .foregroundStyle(Theme.textPrimary)
-                    Text(product.category.rawValue)
+                    Text(lang.t(product.category.locKey))
                         .font(.system(size: 15))
                         .foregroundStyle(Theme.textSecondary)
                 }
@@ -63,7 +64,7 @@ struct ProductDetailView: View {
             Circle()
                 .fill(product.level.dotColor)
                 .frame(width: 8, height: 8)
-            Text(product.level == .none ? "Без ГИ" : "ГИ \(product.gi) — \(product.level.rawValue)")
+            Text(product.level == .none ? lang.t("noGI") : "\(lang.t("gi")) \(product.gi) — \(lang.t(product.level.locKey))")
                 .font(.system(size: 14, weight: .semibold))
                 .foregroundStyle(product.level.badgeColor)
         }

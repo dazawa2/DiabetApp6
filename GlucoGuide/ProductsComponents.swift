@@ -2,12 +2,13 @@ import SwiftUI
 
 struct SearchBar: View {
     @Binding var text: String
+    @ObservedObject private var lang = Lang.shared
 
     var body: some View {
         HStack(spacing: 10) {
             Image(systemName: "magnifyingglass")
                 .foregroundStyle(Theme.textSecondary)
-            TextField("Поиск продуктов...", text: $text)
+            TextField(lang.t("search"), text: $text)
                 .font(.system(size: 17))
                 .foregroundStyle(Theme.textPrimary)
         }
@@ -46,6 +47,8 @@ struct CategoryPills: View {
 }
 
 struct BentoHighlight: View {
+    @ObservedObject private var lang = Lang.shared
+
     var body: some View {
         ZStack(alignment: .bottomLeading) {
             Image("FigmaImages/d26798d0cb1d802ce19606771ef4aecec91c7645")
@@ -56,10 +59,10 @@ struct BentoHighlight: View {
                 startPoint: .top, endPoint: .bottom
             )
             VStack(alignment: .leading, spacing: 4) {
-                Text("РЕКОМЕНДАЦИЯ ДНЯ")
+                Text(lang.t("recDay"))
                     .font(.system(size: 11))
                     .foregroundStyle(.white.opacity(0.8))
-                Text("Зеленые овощи")
+                Text(lang.t("greenVeg"))
                     .font(.system(size: 22, weight: .semibold))
                     .foregroundStyle(.white)
             }
@@ -74,6 +77,7 @@ struct BentoHighlight: View {
 struct ProductSection: View {
     let title: String
     let products: [Product]
+    @ObservedObject private var lang = Lang.shared
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -88,7 +92,7 @@ struct ProductSection: View {
                 .font(.system(size: 22, weight: .semibold))
                 .foregroundStyle(Theme.textPrimary)
             Spacer()
-            Text("См. все")
+            Text(lang.t("seeAll"))
                 .font(.system(size: 13, weight: .medium))
                 .foregroundStyle(Theme.blue)
         }
@@ -117,6 +121,11 @@ struct ProductSection: View {
 
 struct ProductRow: View {
     let product: Product
+    @ObservedObject private var lang = Lang.shared
+
+    private var giLine: String {
+        "\(lang.t("gi")): \(product.gi) (\(lang.t(product.level.locKey)))"
+    }
 
     var body: some View {
         HStack(spacing: 16) {
@@ -125,7 +134,7 @@ struct ProductRow: View {
                 Text(product.name)
                     .font(.system(size: 17))
                     .foregroundStyle(Theme.textPrimary)
-                Text(product.giText)
+                Text(giLine)
                     .font(.system(size: 15))
                     .foregroundStyle(Theme.textSecondary)
             }
@@ -155,31 +164,20 @@ struct ProductRow: View {
 struct EmptyStateView: View {
     var isFiltered: Bool = false
     var onReset: (() -> Void)? = nil
+    @ObservedObject private var lang = Lang.shared
 
     var body: some View {
         VStack(spacing: 12) {
-            Image(systemName: isFiltered ? "slider.horizontal.3" : "magnifyingglass")
+            Image(systemName: "magnifyingglass")
                 .font(.system(size: 44))
                 .foregroundStyle(Theme.textSecondary.opacity(0.6))
-            Text("Ничего не найдено")
+            Text(lang.t("emptyTitle"))
                 .font(.system(size: 20, weight: .semibold))
                 .foregroundStyle(Theme.textPrimary)
-            Text(isFiltered
-                 ? "Нет продуктов, соответствующих вашему фильтру. Попробуйте изменить параметры."
-                 : "Попробуйте изменить запрос или категорию.")
+            Text(lang.t("emptyMsg"))
                 .font(.system(size: 15))
                 .foregroundStyle(Theme.textSecondary)
                 .multilineTextAlignment(.center)
-            if isFiltered, let reset = onReset {
-                Button("Сбросить фильтры", action: reset)
-                    .font(.system(size: 15, weight: .semibold))
-                    .foregroundStyle(.white)
-                    .padding(.horizontal, 24)
-                    .padding(.vertical, 10)
-                    .background(Theme.blue)
-                    .clipShape(Capsule())
-                    .padding(.top, 4)
-            }
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 40)

@@ -2,6 +2,7 @@ import SwiftUI
 
 struct ProductsView: View {
     @StateObject private var store = ProductStore()
+    @ObservedObject private var lang = Lang.shared
     @State private var query: String = ""
 
     private var filtered: [Product] {
@@ -16,11 +17,11 @@ struct ProductsView: View {
                 Theme.appBackground.ignoresSafeArea()
                 mainContent
             }
-            .navigationTitle("Продукты")
+            .navigationTitle(lang.t("tabProducts"))
             .navigationBarTitleDisplayMode(.large)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
-                    Text("\(store.products.count) продуктов")
+                    Text("\(store.products.count) \(lang.t("products"))")
                         .font(.system(size: 13))
                         .foregroundStyle(Theme.textSecondary)
                 }
@@ -45,7 +46,7 @@ struct ProductsView: View {
             ProgressView()
                 .scaleEffect(1.4)
                 .tint(Theme.blue)
-            Text("Загрузка продуктов...")
+            Text(lang.t("loading"))
                 .font(.system(size: 15))
                 .foregroundStyle(Theme.textSecondary)
         }
@@ -75,7 +76,7 @@ struct ProductsView: View {
             Text(store.errorMessage ?? "")
                 .font(.system(size: 13)).foregroundStyle(Theme.textBody).lineLimit(2)
             Spacer()
-            Button("Повтор") { Task { await store.reload() } }
+            Button(lang.t("retry")) { Task { await store.reload() } }
                 .font(.system(size: 13, weight: .semibold)).foregroundStyle(Theme.blue)
         }
         .padding(.horizontal, 14).padding(.vertical, 10)
@@ -94,7 +95,7 @@ struct ProductsView: View {
             ForEach(sectionsToShow, id: \.self) { category in
                 let items = filtered.filter { $0.category == category }
                 if !items.isEmpty {
-                    ProductSection(title: category.rawValue, products: items)
+                    ProductSection(title: lang.t(category.locKey), products: items)
                 }
             }
         }

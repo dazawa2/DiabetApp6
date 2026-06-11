@@ -3,7 +3,7 @@ import SwiftUI
 struct SettingsView: View {
     @State private var unit: String = "mmol/L"
     @AppStorage("isDarkMode") private var isDarkMode = false
-    @AppStorage("appLanguage") private var appLanguage = "ru"
+    @ObservedObject private var lang = Lang.shared
 
     var body: some View {
         NavigationStack {
@@ -20,7 +20,7 @@ struct SettingsView: View {
                     .padding(.bottom, 24)
                 }
             }
-            .navigationTitle("Настройки")
+            .navigationTitle(lang.t("tabSettings"))
             .navigationBarTitleDisplayMode(.large)
         }
     }
@@ -35,7 +35,7 @@ struct SettingsView: View {
                 Text("Александр Иванов")
                     .font(.system(size: 17))
                     .foregroundStyle(Theme.textPrimary)
-                Text("Профиль и аккаунт")
+                Text(lang.t("profileSubtitle"))
                     .font(.system(size: 15))
                     .foregroundStyle(Theme.textSecondary)
             }
@@ -52,13 +52,13 @@ struct SettingsView: View {
         VStack(spacing: 0) {
             darkModeRow
             Divider().overlay(Theme.border)
-            SettingsRow(symbol: "bell.fill", tint: Theme.indigo, title: "Уведомления")
+            SettingsRow(symbol: "bell.fill", tint: Theme.indigo, title: lang.t("notifications"))
             Divider().overlay(Theme.border)
             unitsRow
             Divider().overlay(Theme.border)
             languageRow
             Divider().overlay(Theme.border)
-            SettingsRow(symbol: "info.circle.fill", tint: Theme.iconChip, iconColor: Theme.textBody, title: "О приложении")
+            SettingsRow(symbol: "info.circle.fill", tint: Theme.iconChip, iconColor: Theme.textBody, title: lang.t("aboutApp"))
         }
         .background(Theme.card)
         .clipShape(RoundedRectangle(cornerRadius: Theme.smallRadius))
@@ -68,7 +68,7 @@ struct SettingsView: View {
     private var darkModeRow: some View {
         HStack(spacing: 16) {
             iconChip(symbol: isDarkMode ? "moon.fill" : "sun.max.fill", tint: Theme.purple, iconColor: .white)
-            Text("Тёмная тема")
+            Text(lang.t("darkMode"))
                 .font(.system(size: 17))
                 .foregroundStyle(Theme.textPrimary)
             Spacer()
@@ -83,7 +83,7 @@ struct SettingsView: View {
         NavigationLink {
             LanguagesView()
         } label: {
-            SettingsRow(symbol: "globe", tint: Theme.brightBlue, title: "Язык", trailing: AppLanguages.name(for: appLanguage))
+            SettingsRow(symbol: "globe", tint: Theme.brightBlue, title: lang.t("language"), trailing: AppLanguages.name(for: lang.code))
         }
         .buttonStyle(.plain)
     }
@@ -91,7 +91,7 @@ struct SettingsView: View {
     private var unitsRow: some View {
         HStack(spacing: 16) {
             iconChip(symbol: "ruler.fill", tint: Theme.greenBadge, iconColor: .white)
-            Text("Единицы\nизмерения")
+            Text(lang.t("units"))
                 .font(.system(size: 17))
                 .foregroundStyle(Theme.textPrimary)
             Spacer()
@@ -127,7 +127,7 @@ struct SettingsView: View {
 
     private var dangerZone: some View {
         VStack(spacing: 24) {
-            Text("Выйти из аккаунта")
+            Text(lang.t("signOut"))
                 .font(.system(size: 16, weight: .semibold))
                 .foregroundStyle(Theme.red)
                 .frame(maxWidth: .infinity)
@@ -135,7 +135,7 @@ struct SettingsView: View {
                 .background(Theme.card)
                 .clipShape(RoundedRectangle(cornerRadius: Theme.smallRadius))
                 .overlay(RoundedRectangle(cornerRadius: Theme.smallRadius).stroke(Theme.border, lineWidth: 1))
-            Text("Версия 2.4.1 (Build 108)")
+            Text("\(lang.t("version")) 2.4.1 (Build 108)")
                 .font(.system(size: 15))
                 .foregroundStyle(Theme.textSecondary)
         }
