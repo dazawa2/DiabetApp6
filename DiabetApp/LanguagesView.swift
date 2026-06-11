@@ -132,13 +132,9 @@ struct LanguagesView: View {
             withAnimation(.easeInOut(duration: 0.15)) { lang.code = language.id }
         } label: {
             HStack(spacing: 14) {
-                // Real PNG flag from CDN inside a rounded chip
-                ZStack {
-                    Circle()
-                        .fill(isSelected ? Theme.blue.opacity(0.1) : Theme.iconChip)
-                        .frame(width: 46, height: 46)
-                    FlagImage(countryCode: language.countryCode, size: 26)
-                }
+                // Real PNG flag from CDN — no background
+                FlagImage(countryCode: language.countryCode, size: 30)
+                    .padding(.leading, 2)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(language.name)
                         .font(.system(size: 17))
