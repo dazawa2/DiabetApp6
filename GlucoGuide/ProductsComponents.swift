@@ -153,18 +153,33 @@ struct ProductRow: View {
 }
 
 struct EmptyStateView: View {
+    var isFiltered: Bool = false
+    var onReset: (() -> Void)? = nil
+
     var body: some View {
         VStack(spacing: 12) {
-            Image(systemName: "magnifyingglass")
+            Image(systemName: isFiltered ? "slider.horizontal.3" : "magnifyingglass")
                 .font(.system(size: 44))
                 .foregroundStyle(Theme.textSecondary.opacity(0.6))
             Text("Ничего не найдено")
                 .font(.system(size: 20, weight: .semibold))
                 .foregroundStyle(Theme.textPrimary)
-            Text("Попробуйте изменить запрос или категорию.")
+            Text(isFiltered
+                 ? "Нет продуктов, соответствующих вашему фильтру. Попробуйте изменить параметры."
+                 : "Попробуйте изменить запрос или категорию.")
                 .font(.system(size: 15))
                 .foregroundStyle(Theme.textSecondary)
                 .multilineTextAlignment(.center)
+            if isFiltered, let reset = onReset {
+                Button("Сбросить фильтры", action: reset)
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 24)
+                    .padding(.vertical, 10)
+                    .background(Theme.blue)
+                    .clipShape(Capsule())
+                    .padding(.top, 4)
+            }
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 40)

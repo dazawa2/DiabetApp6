@@ -17,6 +17,7 @@
 		C16890AD8CB08A3BB8D856EE /* FavoritesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C88A727B5C0651B777A683B /* FavoritesView.swift */; };
 		CCE76B88E260E7363BADF35F /* InfoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E92CF4F3FDAC4B075E992367 /* InfoView.swift */; };
 		CEAFDB39EC5D68CF36DDDE4E /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74D48EFF2BB2571D42F1388A /* Models.swift */; };
+		DA5BE9670CC2FB0DAD66F211 /* NutritionFilterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2DFB6A11C1B800E01922CCFD /* NutritionFilterView.swift */; };
 		F2B085340B4830D98351A217 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8E63B73736F8973DBD15C139 /* Assets.xcassets */; };
 		F5503A9F1ED67E6EFC034CB2 /* GlucoGuideApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E28C2253F3202E09D9BC503 /* GlucoGuideApp.swift */; };
 /* End PBXBuildFile section */
@@ -26,6 +27,7 @@
 		18094240DDF3DF144B22C6E4 /* GlucoGuide.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = GlucoGuide.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		1D933F951B0A7B95D484D318 /* ProductsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductsView.swift; sourceTree = "<group>"; };
 		1ED598E4B03565255EBE9271 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		2DFB6A11C1B800E01922CCFD /* NutritionFilterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NutritionFilterView.swift; sourceTree = "<group>"; };
 		6E28C2253F3202E09D9BC503 /* GlucoGuideApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlucoGuideApp.swift; sourceTree = "<group>"; };
 		701F39C5D5EC2C69D55ABFF4 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		74D48EFF2BB2571D42F1388A /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
@@ -57,6 +59,7 @@
 				E92CF4F3FDAC4B075E992367 /* InfoView.swift */,
 				4141AAA5D188D38A383B6F5F /* LaunchScreen.storyboard */,
 				74D48EFF2BB2571D42F1388A /* Models.swift */,
+				2DFB6A11C1B800E01922CCFD /* NutritionFilterView.swift */,
 				BAA247DDFABE35E69192C1C8 /* ProductDetailView.swift */,
 				7ED833BED0CCC4A5C59E3F9C /* ProductsComponents.swift */,
 				1D933F951B0A7B95D484D318 /* ProductsView.swift */,
@@ -145,6 +148,7 @@
 				F5503A9F1ED67E6EFC034CB2 /* GlucoGuideApp.swift in Sources */,
 				CCE76B88E260E7363BADF35F /* InfoView.swift in Sources */,
 				CEAFDB39EC5D68CF36DDDE4E /* Models.swift in Sources */,
+				DA5BE9670CC2FB0DAD66F211 /* NutritionFilterView.swift in Sources */,
 				060DF594F8618C7F8524965C /* ProductDetailView.swift in Sources */,
 				A5500CC019B562D6A11B4259 /* ProductsComponents.swift in Sources */,
 				0B3E1B8036DFD99F14EFB47D /* ProductsView.swift in Sources */,
