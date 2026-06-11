@@ -80,7 +80,14 @@ struct LanguagesView: View {
             withAnimation(.easeInOut(duration: 0.15)) { lang.code = language.id }
         } label: {
             HStack(spacing: 14) {
-                Text(language.flag).font(.system(size: 26))
+                // Flag chip — replaces any question-mark placeholder
+                ZStack {
+                    Circle()
+                        .fill(isSelected ? Theme.blue.opacity(0.12) : Theme.iconChip)
+                        .frame(width: 44, height: 44)
+                    Text(language.flag)
+                        .font(.system(size: 26))
+                }
                 VStack(alignment: .leading, spacing: 2) {
                     Text(language.name)
                         .font(.system(size: 17))
@@ -92,12 +99,12 @@ struct LanguagesView: View {
                 Spacer()
                 if isSelected {
                     Image(systemName: "checkmark.circle.fill")
-                        .font(.system(size: 20))
+                        .font(.system(size: 22))
                         .foregroundStyle(Theme.blue)
                 }
             }
             .padding(.horizontal, 16)
-            .padding(.vertical, 12)
+            .padding(.vertical, 10)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
