@@ -83,7 +83,26 @@ struct SettingsView: View {
         NavigationLink {
             LanguagesView()
         } label: {
-            SettingsRow(symbol: "globe", tint: Theme.brightBlue, title: lang.t("language"), trailing: AppLanguages.name(for: lang.code))
+            HStack(spacing: 16) {
+                RoundedRectangle(cornerRadius: 8)
+                    .fill(Theme.iconChip)
+                    .frame(width: 32, height: 32)
+                    .overlay(
+                        Text(AppLanguages.flag(for: lang.code))
+                            .font(.system(size: 20))
+                    )
+                Text(lang.t("language"))
+                    .font(.system(size: 17))
+                    .foregroundStyle(Theme.textPrimary)
+                Spacer()
+                Text(AppLanguages.nativeName(for: lang.code))
+                    .font(.system(size: 15))
+                    .foregroundStyle(Theme.textSecondary)
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(Theme.textSecondary)
+            }
+            .padding(16)
         }
         .buttonStyle(.plain)
     }

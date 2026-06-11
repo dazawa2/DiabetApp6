@@ -33,6 +33,14 @@ enum AppLanguages {
     static func name(for id: String) -> String {
         all.first(where: { $0.id == id })?.name ?? "Русский"
     }
+
+    static func nativeName(for id: String) -> String {
+        all.first(where: { $0.id == id })?.nativeName ?? "Русский"
+    }
+
+    static func flag(for id: String) -> String {
+        all.first(where: { $0.id == id })?.flag ?? "🏳️"
+    }
 }
 
 struct LanguagesView: View {
