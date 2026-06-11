@@ -14,6 +14,7 @@
 		2B1146CD4A2991F96C582F86 /* ProductsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F773D765BD18E94A2E218CBF /* ProductsView.swift */; };
 		3B65666D6B8FEE90C779E2F7 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6297C35AAC1785952CF6FC47 /* SettingsView.swift */; };
 		3D12E1AF659EBBA594403C83 /* Localization.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77822B6A5635987C6168B7FF /* Localization.swift */; };
+		506BC0331B1320E0CAA10D6E /* InfoTranslations.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1460A4DD838F681291AEE65E /* InfoTranslations.swift */; };
 		5E57B9D70F10310D103720F0 /* ProductDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99CB1AF2A86440305E760238 /* ProductDetailView.swift */; };
 		60BC6CF6E53F5998B744DF71 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7E258A508BED2B5E068BEE9E /* Assets.xcassets */; };
 		6B88CE9EC73BE00BB26964E8 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10A260E33D24EE01F22E62DB /* Models.swift */; };
@@ -32,6 +33,7 @@
 		0091D634BDEC3FB8C65A227F /* TranslationsMore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranslationsMore.swift; sourceTree = "<group>"; };
 		10A260E33D24EE01F22E62DB /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 		1183D43D2DD9981A355C804B /* DiabetApp.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = DiabetApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		1460A4DD838F681291AEE65E /* InfoTranslations.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InfoTranslations.swift; sourceTree = "<group>"; };
 		19FECD04E62ACDAEF6594F3D /* LanguagesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguagesView.swift; sourceTree = "<group>"; };
 		342D70902D6C0FF244C04E18 /* ProductStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductStore.swift; sourceTree = "<group>"; };
 		57C224D052D71E91E9B26160 /* FavoritesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesView.swift; sourceTree = "<group>"; };
@@ -76,6 +78,7 @@
 				6B54823DFFCF9000BD526531 /* DiabetAppApp.swift */,
 				57C224D052D71E91E9B26160 /* FavoritesView.swift */,
 				7F5480C66217067A01FC4F9E /* Info.plist */,
+				1460A4DD838F681291AEE65E /* InfoTranslations.swift */,
 				A0F4EDB8F45FE5A2E7F7405B /* InfoView.swift */,
 				19FECD04E62ACDAEF6594F3D /* LanguagesView.swift */,
 				3DDC3F12913B8A1C6A7652A6 /* LaunchScreen.storyboard */,
@@ -172,6 +175,7 @@
 			files = (
 				9AD81C8002CEAA176BAECD2A /* DiabetAppApp.swift in Sources */,
 				C9DB70CC0D2C29774079CDFA /* FavoritesView.swift in Sources */,
+				506BC0331B1320E0CAA10D6E /* InfoTranslations.swift in Sources */,
 				DC86FBD82C2D55A075357370 /* InfoView.swift in Sources */,
 				B48F4D00B09B3FF8FA7A7B4E /* LanguagesView.swift in Sources */,
 				3D12E1AF659EBBA594403C83 /* Localization.swift in Sources */,
