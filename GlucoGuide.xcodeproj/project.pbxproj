@@ -18,6 +18,7 @@
 		CCE76B88E260E7363BADF35F /* InfoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E92CF4F3FDAC4B075E992367 /* InfoView.swift */; };
 		CEAFDB39EC5D68CF36DDDE4E /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74D48EFF2BB2571D42F1388A /* Models.swift */; };
 		DA5BE9670CC2FB0DAD66F211 /* NutritionFilterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2DFB6A11C1B800E01922CCFD /* NutritionFilterView.swift */; };
+		EF9489BD657589F35CBFBEBE /* ProductStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F65E1641C3A2F757BF5EC3CC /* ProductStore.swift */; };
 		F2B085340B4830D98351A217 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8E63B73736F8973DBD15C139 /* Assets.xcassets */; };
 		F5503A9F1ED67E6EFC034CB2 /* GlucoGuideApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E28C2253F3202E09D9BC503 /* GlucoGuideApp.swift */; };
 /* End PBXBuildFile section */
@@ -38,6 +39,7 @@
 		BA457E3F878DD1B5A120E3F4 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		BAA247DDFABE35E69192C1C8 /* ProductDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductDetailView.swift; sourceTree = "<group>"; };
 		E92CF4F3FDAC4B075E992367 /* InfoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InfoView.swift; sourceTree = "<group>"; };
+		F65E1641C3A2F757BF5EC3CC /* ProductStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductStore.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -62,6 +64,7 @@
 				2DFB6A11C1B800E01922CCFD /* NutritionFilterView.swift */,
 				BAA247DDFABE35E69192C1C8 /* ProductDetailView.swift */,
 				7ED833BED0CCC4A5C59E3F9C /* ProductsComponents.swift */,
+				F65E1641C3A2F757BF5EC3CC /* ProductStore.swift */,
 				1D933F951B0A7B95D484D318 /* ProductsView.swift */,
 				05AD856158739F4D93685E1E /* RootView.swift */,
 				BA457E3F878DD1B5A120E3F4 /* SettingsView.swift */,
@@ -118,6 +121,9 @@
 			);
 			mainGroup = 3F5CBA270FE0642D17EB8165;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				83B4831A60A1A69ECEC9F2B1 /* XCRemoteSwiftPackageReference "supabase-swift" */,
+			);
 			preferredProjectObjectVersion = 77;
 			projectDirPath = "";
 			projectRoot = "";
@@ -150,6 +156,7 @@
 				CEAFDB39EC5D68CF36DDDE4E /* Models.swift in Sources */,
 				DA5BE9670CC2FB0DAD66F211 /* NutritionFilterView.swift in Sources */,
 				060DF594F8618C7F8524965C /* ProductDetailView.swift in Sources */,
+				EF9489BD657589F35CBFBEBE /* ProductStore.swift in Sources */,
 				A5500CC019B562D6A11B4259 /* ProductsComponents.swift in Sources */,
 				0B3E1B8036DFD99F14EFB47D /* ProductsView.swift in Sources */,
 				5686ECBD555C60F631367610 /* RootView.swift in Sources */,
@@ -244,6 +251,17 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		83B4831A60A1A69ECEC9F2B1 /* XCRemoteSwiftPackageReference "supabase-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/supabase/supabase-swift";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
 	};
 	rootObject = CD66A7A34274E43F750D7E98 /* Project object */;
 }

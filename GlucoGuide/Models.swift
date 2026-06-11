@@ -39,11 +39,28 @@ enum GILevel: String {
 enum Category: String, CaseIterable, Identifiable {
     case all = "Все"
     case vegetables = "Овощи"
+    case fruits = "Фрукты"
     case proteins = "Белки"
     case grains = "Злаки"
-    case fruits = "Фрукты"
+    case dairy = "Молочные"
+    case nuts = "Орехи"
+    case beverages = "Напитки"
 
     var id: String { rawValue }
+
+    // Maps from DB string to enum
+    static func from(dbValue: String) -> Category {
+        switch dbValue {
+        case "vegetables": return .vegetables
+        case "fruits": return .fruits
+        case "proteins": return .proteins
+        case "grains": return .grains
+        case "dairy": return .dairy
+        case "nuts": return .nuts
+        case "beverages": return .beverages
+        default: return .vegetables
+        }
+    }
 }
 
 // MARK: - Nutrition
@@ -61,7 +78,7 @@ struct Nutrition {
 // MARK: - Product
 
 struct Product: Identifiable {
-    let id = UUID()
+    let id: UUID
     let name: String
     let gi: Int
     let level: GILevel
@@ -73,6 +90,90 @@ struct Product: Identifiable {
     let tips: [String]
 
     var giText: String { "ГИ: \(gi) (\(level.rawValue))" }
+
+    // Convenience init for local sample data
+    init(name: String, gi: Int, level: GILevel, symbol: String, symbolColor: Color,
+         category: Category, nutrition: Nutrition, description: String, tips: [String]) {
+        self.id = UUID()
+        self.name = name; self.gi = gi; self.level = level
+        self.symbol = symbol; self.symbolColor = symbolColor
+        self.category = category; self.nutrition = nutrition
+        self.description = description; self.tips = tips
+    }
+
+    // Init from Supabase row
+    init(from row: ProductDTO) {
+        self.id = row.id
+        self.name = row.name
+        self.gi = row.gi
+        self.level = GILevel(rawDB: row.gi_level)
+        self.symbol = row.symbol
+        self.symbolColor = Color.fromDBString(row.symbol_color)
+        self.category = Category.from(dbValue: row.category)
+        self.nutrition = Nutrition(
+            calories: row.calories, carbs: row.carbs,
+            protein: row.protein, fat: row.fat,
+            fiber: row.fiber, sugar: row.sugar,
+            serving: row.serving
+        )
+        self.description = row.description
+        var t: [String] = [row.tip1, row.tip2]
+        if let t3 = row.tip3 { t.append(t3) }
+        self.tips = t
+    }
+}
+
+// MARK: - Supabase DTO
+
+struct ProductDTO: Decodable, Identifiable {
+    let id: UUID
+    let name: String
+    let gi: Int
+    let gi_level: String
+    let symbol: String
+    let symbol_color: String
+    let category: String
+    let calories: Int
+    let carbs: Double
+    let protein: Double
+    let fat: Double
+    let fiber: Double
+    let sugar: Double
+    let serving: String
+    let description: String
+    let tip1: String
+    let tip2: String
+    let tip3: String?
+}
+
+// MARK: - Color from DB string
+
+extension Color {
+    static func fromDBString(_ value: String) -> Color {
+        switch value {
+        case "green":  return Theme.green
+        case "blue":   return Theme.blue
+        case "purple": return Theme.purple
+        case "red":    return Theme.red
+        case "yellow": return Color(red: 0.9, green: 0.75, blue: 0.1)
+        case "orange": return Color(red: 0.9, green: 0.55, blue: 0.1)
+        case "brown":  return Color(red: 0.6, green: 0.45, blue: 0.1)
+        default:       return Theme.blue
+        }
+    }
+}
+
+// MARK: - GILevel DB init
+
+extension GILevel {
+    init(rawDB: String) {
+        switch rawDB {
+        case "low":    self = .low
+        case "medium": self = .medium
+        case "high":   self = .high
+        default:       self = .none
+        }
+    }
 }
 
 // MARK: - Sample Data
