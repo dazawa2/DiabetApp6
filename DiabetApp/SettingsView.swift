@@ -84,13 +84,7 @@ struct SettingsView: View {
             LanguagesView()
         } label: {
             HStack(spacing: 16) {
-                RoundedRectangle(cornerRadius: 8)
-                    .fill(Theme.iconChip)
-                    .frame(width: 32, height: 32)
-                    .overlay(
-                        FlagImage(countryCode: AppLanguages.countryCode(for: lang.code), size: 18)
-                    )
-                    .clipped()
+                FlagImage(countryCode: AppLanguages.countryCode(for: lang.code), size: 22)
                 Text(lang.t("language"))
                     .font(.system(size: 17))
                     .foregroundStyle(Theme.textPrimary)
