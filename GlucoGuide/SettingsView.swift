@@ -2,6 +2,8 @@ import SwiftUI
 
 struct SettingsView: View {
     @State private var unit: String = "mmol/L"
+    @AppStorage("isDarkMode") private var isDarkMode = false
+    @AppStorage("appLanguage") private var appLanguage = "ru"
 
     var body: some View {
         NavigationStack {
@@ -48,17 +50,42 @@ struct SettingsView: View {
 
     private var generalCard: some View {
         VStack(spacing: 0) {
+            darkModeRow
+            Divider().overlay(Theme.border)
             SettingsRow(symbol: "bell.fill", tint: Theme.indigo, title: "Уведомления")
             Divider().overlay(Theme.border)
             unitsRow
             Divider().overlay(Theme.border)
-            SettingsRow(symbol: "globe", tint: Theme.brightBlue, title: "Язык", trailing: "Русский")
+            languageRow
             Divider().overlay(Theme.border)
             SettingsRow(symbol: "info.circle.fill", tint: Theme.iconChip, iconColor: Theme.textBody, title: "О приложении")
         }
         .background(Theme.card)
         .clipShape(RoundedRectangle(cornerRadius: Theme.smallRadius))
         .overlay(RoundedRectangle(cornerRadius: Theme.smallRadius).stroke(Theme.border, lineWidth: 1))
+    }
+
+    private var darkModeRow: some View {
+        HStack(spacing: 16) {
+            iconChip(symbol: isDarkMode ? "moon.fill" : "sun.max.fill", tint: Theme.purple, iconColor: .white)
+            Text("Тёмная тема")
+                .font(.system(size: 17))
+                .foregroundStyle(Theme.textPrimary)
+            Spacer()
+            Toggle("", isOn: $isDarkMode.animation(.easeInOut(duration: 0.25)))
+                .labelsHidden()
+                .tint(Theme.brightBlue)
+        }
+        .padding(16)
+    }
+
+    private var languageRow: some View {
+        NavigationLink {
+            LanguagesView()
+        } label: {
+            SettingsRow(symbol: "globe", tint: Theme.brightBlue, title: "Язык", trailing: AppLanguages.name(for: appLanguage))
+        }
+        .buttonStyle(.plain)
     }
 
     private var unitsRow: some View {
@@ -81,7 +108,7 @@ struct SettingsView: View {
                     .foregroundStyle(unit == value ? Theme.blue : Theme.textSecondary)
                     .padding(.horizontal, 12)
                     .padding(.vertical, 4)
-                    .background(unit == value ? Color.white : Color.clear)
+                    .background(unit == value ? Theme.card : Color.clear)
                     .clipShape(RoundedRectangle(cornerRadius: 6))
                     .onTapGesture { unit = value }
             }
