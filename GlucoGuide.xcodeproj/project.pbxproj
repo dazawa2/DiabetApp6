@@ -1,0 +1,241 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0B3E1B8036DFD99F14EFB47D /* ProductsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D933F951B0A7B95D484D318 /* ProductsView.swift */; };
+		29ABB281A1251AF523C2639A /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 4141AAA5D188D38A383B6F5F /* LaunchScreen.storyboard */; };
+		5686ECBD555C60F631367610 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05AD856158739F4D93685E1E /* RootView.swift */; };
+		8655BA2368329EE4CC3134A2 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA457E3F878DD1B5A120E3F4 /* SettingsView.swift */; };
+		A5500CC019B562D6A11B4259 /* ProductsComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7ED833BED0CCC4A5C59E3F9C /* ProductsComponents.swift */; };
+		B5139DD1A4432C05C04AD115 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 701F39C5D5EC2C69D55ABFF4 /* Theme.swift */; };
+		C16890AD8CB08A3BB8D856EE /* FavoritesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C88A727B5C0651B777A683B /* FavoritesView.swift */; };
+		CCE76B88E260E7363BADF35F /* InfoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E92CF4F3FDAC4B075E992367 /* InfoView.swift */; };
+		CEAFDB39EC5D68CF36DDDE4E /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74D48EFF2BB2571D42F1388A /* Models.swift */; };
+		F2B085340B4830D98351A217 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8E63B73736F8973DBD15C139 /* Assets.xcassets */; };
+		F5503A9F1ED67E6EFC034CB2 /* GlucoGuideApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E28C2253F3202E09D9BC503 /* GlucoGuideApp.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		05AD856158739F4D93685E1E /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		18094240DDF3DF144B22C6E4 /* GlucoGuide.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = GlucoGuide.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		1D933F951B0A7B95D484D318 /* ProductsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductsView.swift; sourceTree = "<group>"; };
+		1ED598E4B03565255EBE9271 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		6E28C2253F3202E09D9BC503 /* GlucoGuideApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlucoGuideApp.swift; sourceTree = "<group>"; };
+		701F39C5D5EC2C69D55ABFF4 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		74D48EFF2BB2571D42F1388A /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		7ED833BED0CCC4A5C59E3F9C /* ProductsComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductsComponents.swift; sourceTree = "<group>"; };
+		87D9F073E8A36C39B80299B7 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		8E63B73736F8973DBD15C139 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		9C88A727B5C0651B777A683B /* FavoritesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesView.swift; sourceTree = "<group>"; };
+		BA457E3F878DD1B5A120E3F4 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		E92CF4F3FDAC4B075E992367 /* InfoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InfoView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		223DFDCEE0DA3B71CCE727CD /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				18094240DDF3DF144B22C6E4 /* GlucoGuide.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		34DCCCCB034F54EFE608E8E6 /* GlucoGuide */ = {
+			isa = PBXGroup;
+			children = (
+				8E63B73736F8973DBD15C139 /* Assets.xcassets */,
+				9C88A727B5C0651B777A683B /* FavoritesView.swift */,
+				6E28C2253F3202E09D9BC503 /* GlucoGuideApp.swift */,
+				1ED598E4B03565255EBE9271 /* Info.plist */,
+				E92CF4F3FDAC4B075E992367 /* InfoView.swift */,
+				4141AAA5D188D38A383B6F5F /* LaunchScreen.storyboard */,
+				74D48EFF2BB2571D42F1388A /* Models.swift */,
+				7ED833BED0CCC4A5C59E3F9C /* ProductsComponents.swift */,
+				1D933F951B0A7B95D484D318 /* ProductsView.swift */,
+				05AD856158739F4D93685E1E /* RootView.swift */,
+				BA457E3F878DD1B5A120E3F4 /* SettingsView.swift */,
+				701F39C5D5EC2C69D55ABFF4 /* Theme.swift */,
+			);
+			path = GlucoGuide;
+			sourceTree = "<group>";
+		};
+		3F5CBA270FE0642D17EB8165 = {
+			isa = PBXGroup;
+			children = (
+				34DCCCCB034F54EFE608E8E6 /* GlucoGuide */,
+				223DFDCEE0DA3B71CCE727CD /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		916981FA8132E4DEDD70374C /* GlucoGuide */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D1B26A323DA5B5B85826435A /* Build configuration list for PBXNativeTarget "GlucoGuide" */;
+			buildPhases = (
+				762E68D05237867C39600A01 /* Sources */,
+				84928C7F3A97C32B0EFF7873 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = GlucoGuide;
+			packageProductDependencies = (
+			);
+			productName = GlucoGuide;
+			productReference = 18094240DDF3DF144B22C6E4 /* GlucoGuide.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		CD66A7A34274E43F750D7E98 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+			};
+			buildConfigurationList = AB0AF561CAB952D4CABCC404 /* Build configuration list for PBXProject "GlucoGuide" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 3F5CBA270FE0642D17EB8165;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				916981FA8132E4DEDD70374C /* GlucoGuide */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		84928C7F3A97C32B0EFF7873 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F2B085340B4830D98351A217 /* Assets.xcassets in Resources */,
+				29ABB281A1251AF523C2639A /* LaunchScreen.storyboard in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		762E68D05237867C39600A01 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C16890AD8CB08A3BB8D856EE /* FavoritesView.swift in Sources */,
+				F5503A9F1ED67E6EFC034CB2 /* GlucoGuideApp.swift in Sources */,
+				CCE76B88E260E7363BADF35F /* InfoView.swift in Sources */,
+				CEAFDB39EC5D68CF36DDDE4E /* Models.swift in Sources */,
+				A5500CC019B562D6A11B4259 /* ProductsComponents.swift in Sources */,
+				0B3E1B8036DFD99F14EFB47D /* ProductsView.swift in Sources */,
+				5686ECBD555C60F631367610 /* RootView.swift in Sources */,
+				8655BA2368329EE4CC3134A2 /* SettingsView.swift in Sources */,
+				B5139DD1A4432C05C04AD115 /* Theme.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXVariantGroup section */
+		4141AAA5D188D38A383B6F5F /* LaunchScreen.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				87D9F073E8A36C39B80299B7 /* Base */,
+			);
+			name = LaunchScreen.storyboard;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		0CF7E7D5678321130AF8487B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = GlucoGuide/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.superapp.glucoguide;
+			};
+			name = Release;
+		};
+		0DCA57A46163C33CD88C649B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CURRENT_PROJECT_VERSION = 1;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_NAME = GlucoGuide;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		C5415BA375576B11584B2B69 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CURRENT_PROJECT_VERSION = 1;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_NAME = GlucoGuide;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		F09F5D6CABB5618B689B08ED /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = GlucoGuide/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.superapp.glucoguide;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		AB0AF561CAB952D4CABCC404 /* Build configuration list for PBXProject "GlucoGuide" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C5415BA375576B11584B2B69 /* Debug */,
+				0DCA57A46163C33CD88C649B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D1B26A323DA5B5B85826435A /* Build configuration list for PBXNativeTarget "GlucoGuide" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F09F5D6CABB5618B689B08ED /* Debug */,
+				0CF7E7D5678321130AF8487B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = CD66A7A34274E43F750D7E98 /* Project object */;
+}
