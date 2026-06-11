@@ -9,65 +9,123 @@ struct InfoView: View {
                 Theme.appBackground.ignoresSafeArea()
                 ScrollView {
                     VStack(alignment: .leading, spacing: 16) {
-                        subtitle
-                        InfoCard(symbol: "fork.knife", tint: Theme.green,
-                                 title: lang.t("infoNutrition"),
-                                 text: lang.t("infoNutritionText"),
-                                 cta: lang.t("more"))
-                        InfoCard(symbol: "figure.walk", tint: Theme.purple,
-                                 title: lang.t("infoActivity"),
-                                 text: lang.t("infoActivityText"),
-                                 cta: lang.t("schedule"))
-                        InfoCard(symbol: "drop.fill", tint: Theme.red,
-                                 title: lang.t("infoMonitor"),
-                                 text: lang.t("infoMonitorText"),
-                                 cta: nil)
-                        FeaturedMemoCard()
+                        DisclaimerCard()
+                        BreadUnitCard()
+                        InsulinCard()
+                        HighCarbFoodsCard()
+                        CarbOnlyCard()
+                        SlowDigestionCard()
+                        SourceCard()
                     }
                     .padding(.horizontal, 16)
                     .padding(.top, 8)
-                    .padding(.bottom, 24)
+                    .padding(.bottom, 32)
                 }
             }
             .navigationTitle(lang.t("tabInfo"))
             .navigationBarTitleDisplayMode(.large)
         }
     }
+}
 
-    private var subtitle: some View {
-        Text(lang.t("infoSubtitle"))
-            .font(.system(size: 15))
-            .foregroundStyle(Theme.textSecondary)
+// MARK: - Disclaimer
+private struct DisclaimerCard: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 10) {
+                Image(systemName: "info.circle.fill")
+                    .font(.system(size: 22))
+                    .foregroundStyle(Theme.blue)
+                Text("Памятка по диабету")
+                    .font(.system(size: 18, weight: .semibold))
+                    .foregroundStyle(Theme.textPrimary)
+            }
+            Text("Данная памятка призвана помочь Вам как можно больше узнать о диабете, чтобы справиться с Вашим заболеванием. Это не означает, что она может заменить собой консультацию у специалиста.")
+                .font(.system(size: 15))
+                .foregroundStyle(Theme.textBody)
+                .fixedSize(horizontal: false, vertical: true)
+            Text("Здесь содержится материал, который поможет Вам самостоятельно контролировать заболевание.")
+                .font(.system(size: 15))
+                .foregroundStyle(Theme.textBody)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(16)
+        .background(Theme.blue.opacity(0.08))
+        .clipShape(RoundedRectangle(cornerRadius: Theme.smallRadius))
+        .overlay(RoundedRectangle(cornerRadius: Theme.smallRadius).stroke(Theme.blue.opacity(0.25), lineWidth: 1))
     }
 }
 
-struct InfoCard: View {
-    let symbol: String
-    let tint: Color
-    let title: String
-    let text: String
-    let cta: String?
+// MARK: - Bread Unit
+private struct BreadUnitCard: View {
+    var body: some View {
+        MemoSectionCard(
+            symbol: "scalemass.fill",
+            tint: Theme.green,
+            title: "Хлебная единица",
+            bodyText: "Введение инсулина является той основой, которая позволяет добиться нормального образа жизни и предотвратить развитие осложнений, обеспечивая должный контроль заболевания.",
+            highlight: "1 хлебная единица = 10–12 г углеводов"
+        )
+    }
+}
+
+// MARK: - Insulin Card
+private struct InsulinCard: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 10) {
+                iconBox(symbol: "syringe.fill", tint: Theme.red)
+                Text("Инсулин")
+                    .font(.system(size: 18, weight: .semibold))
+                    .foregroundStyle(Theme.textPrimary)
+            }
+            Text("Обычно в начале лечения инсулином на каждую хлебную единицу (10 г углеводов) вводится 1 единица инсулина короткого действия.")
+                .font(.system(size: 15))
+                .foregroundStyle(Theme.textBody)
+                .fixedSize(horizontal: false, vertical: true)
+            ExampleBubble(text: "Пример: 2 небольших яблока → 2 единицы инсулина короткого действия")
+            Text("У каждого человека потребности в инсулине строго индивидуальны — обсудите все вопросы со специалистом по диабету.")
+                .font(.system(size: 14))
+                .foregroundStyle(Theme.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(16)
+        .background(Theme.card)
+        .clipShape(RoundedRectangle(cornerRadius: Theme.smallRadius))
+        .overlay(RoundedRectangle(cornerRadius: Theme.smallRadius).stroke(Theme.border, lineWidth: 1))
+    }
+}
+
+// MARK: - High Carb Foods
+private struct HighCarbFoodsCard: View {
+    private let foods: [(String, String)] = [
+        ("🍞", "Все сорта хлеба, рис, макаронные изделия, овсяные хлопья и другие крупы"),
+        ("🥔", "Картофель, сладкая кукуруза"),
+        ("🥛", "Молоко и жидкие молочные продукты"),
+        ("🍎", "Все виды фруктов, а также сухофрукты"),
+        ("🧃", "Глюкоза и сахароза в любой форме, напитки, содержащие сахарозу"),
+        ("🍰", "Выпечка, шоколад, конфеты"),
+        ("🍯", "Джем, мармелад, мёд"),
+    ]
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            RoundedRectangle(cornerRadius: 8)
-                .fill(tint.opacity(0.1))
-                .frame(width: 48, height: 48)
-                .overlay(Image(systemName: symbol).font(.system(size: 20)).foregroundStyle(tint))
-            Text(title)
-                .font(.system(size: 22, weight: .semibold))
-                .foregroundStyle(Theme.textPrimary)
-            Text(text)
+            HStack(spacing: 10) {
+                iconBox(symbol: "exclamationmark.triangle.fill", tint: Color.orange)
+                Text("Продукты, повышающие сахар")
+                    .font(.system(size: 18, weight: .semibold))
+                    .foregroundStyle(Theme.textPrimary)
+            }
+            Text("Необходимо знать, какие продукты могут вызывать повышение уровня сахара в крови. К продуктам с высоким содержанием углеводов относятся:")
                 .font(.system(size: 15))
                 .foregroundStyle(Theme.textBody)
-            if let cta {
-                HStack(spacing: 4) {
-                    Text(cta)
-                        .font(.system(size: 14, weight: .medium))
-                    Image(systemName: "chevron.right").font(.system(size: 11, weight: .semibold))
+                .fixedSize(horizontal: false, vertical: true)
+            VStack(alignment: .leading, spacing: 8) {
+                ForEach(foods, id: \.0) { item in
+                    FoodRow(emoji: item.0, text: item.1)
                 }
-                .foregroundStyle(Theme.blue)
-                .padding(.top, 4)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -78,26 +136,137 @@ struct InfoCard: View {
     }
 }
 
-struct FeaturedMemoCard: View {
-    @ObservedObject private var lang = Lang.shared
-
+// MARK: - Carbs Only
+private struct CarbOnlyCard: View {
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Image(systemName: "heart.text.square.fill")
-                .font(.system(size: 40))
-                .foregroundStyle(.white)
-            Text(lang.t("goalTitle"))
-                .font(.system(size: 22, weight: .semibold))
-                .foregroundStyle(.white)
-            Text(lang.t("goalText"))
-                .font(.system(size: 15))
-                .foregroundStyle(.white.opacity(0.95))
+        MemoSectionCard(
+            symbol: "checkmark.seal.fill",
+            tint: Theme.purple,
+            title: "Только углеводы",
+            bodyText: "Только углеводы способны вызывать повышение уровня сахара в крови. При потреблении жира, белка или продуктов, которые содержат преимущественно воду, уровень сахара в крови не увеличивается.",
+            highlight: nil
+        )
+    }
+}
+
+// MARK: - Slow Digestion
+private struct SlowDigestionCard: View {
+    var body: some View {
+        MemoSectionCard(
+            symbol: "leaf.fill",
+            tint: Theme.green,
+            title: "Сбалансированное питание",
+            bodyText: "При потреблении углеводов одновременно с большим количеством жиров или пищевых волокон пищеварение замедляется. Поэтому необходимо придерживаться здорового, сбалансированного питания.",
+            highlight: nil
+        )
+    }
+}
+
+// MARK: - Source
+private struct SourceCard: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("Источники")
+                .font(.system(size: 13, weight: .semibold))
+                .foregroundStyle(Theme.textSecondary)
+            Text("Материалы научного эндокринологического центра «Росмедтехнологии» и сайта diabet-calc.ru. Программа «Диабет и диета».")
+                .font(.system(size: 13))
+                .foregroundStyle(Theme.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(24)
-        .background(Theme.brightBlue)
+        .padding(14)
+        .background(Theme.appBackground)
         .clipShape(RoundedRectangle(cornerRadius: Theme.smallRadius))
+        .overlay(RoundedRectangle(cornerRadius: Theme.smallRadius).stroke(Theme.border, lineWidth: 1))
     }
+}
+
+// MARK: - Reusable Components
+private struct MemoSectionCard: View {
+    let symbol: String
+    let tint: Color
+    let title: String
+    let bodyText: String
+    let highlight: String?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 10) {
+                iconBox(symbol: symbol, tint: tint)
+                Text(title)
+                    .font(.system(size: 18, weight: .semibold))
+                    .foregroundStyle(Theme.textPrimary)
+            }
+            if let h = highlight {
+                Text(h)
+                    .font(.system(size: 16, weight: .bold))
+                    .foregroundStyle(tint)
+                    .padding(.vertical, 8)
+                    .padding(.horizontal, 12)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(tint.opacity(0.1))
+                    .clipShape(RoundedRectangle(cornerRadius: 8))
+            }
+            Text(bodyText)
+                .font(.system(size: 15))
+                .foregroundStyle(Theme.textBody)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(16)
+        .background(Theme.card)
+        .clipShape(RoundedRectangle(cornerRadius: Theme.smallRadius))
+        .overlay(RoundedRectangle(cornerRadius: Theme.smallRadius).stroke(Theme.border, lineWidth: 1))
+    }
+}
+
+private struct FoodRow: View {
+    let emoji: String
+    let text: String
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 10) {
+            Text(emoji).font(.system(size: 18))
+            Text(text)
+                .font(.system(size: 14))
+                .foregroundStyle(Theme.textBody)
+                .fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 0)
+        }
+    }
+}
+
+private struct ExampleBubble: View {
+    let text: String
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 8) {
+            Image(systemName: "lightbulb.fill")
+                .font(.system(size: 13))
+                .foregroundStyle(Color.orange)
+                .padding(.top, 2)
+            Text(text)
+                .font(.system(size: 14))
+                .foregroundStyle(Theme.textBody)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(10)
+        .background(Color.orange.opacity(0.08))
+        .clipShape(RoundedRectangle(cornerRadius: 8))
+    }
+}
+
+@ViewBuilder
+private func iconBox(symbol: String, tint: Color) -> some View {
+    RoundedRectangle(cornerRadius: 8)
+        .fill(tint.opacity(0.12))
+        .frame(width: 36, height: 36)
+        .overlay(
+            Image(systemName: symbol)
+                .font(.system(size: 16))
+                .foregroundStyle(tint)
+        )
 }
 
 #Preview {
