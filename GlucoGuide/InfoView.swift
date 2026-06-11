@@ -2,40 +2,40 @@ import SwiftUI
 
 struct InfoView: View {
     var body: some View {
-        ZStack {
-            Theme.appBackground.ignoresSafeArea()
-            ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
-                    header
-                    InfoCard(symbol: "fork.knife", tint: Theme.green,
-                             title: "Питание",
-                             text: "Избегайте простых сахаров, отдавайте предпочтение сложным углеводам и клетчатке.",
-                             cta: "Подробнее")
-                    InfoCard(symbol: "figure.walk", tint: Theme.purple,
-                             title: "Активность",
-                             text: "Регулярная ходьба и умеренные физические упражнения (минимум 30 минут в день).",
-                             cta: "График")
-                    InfoCard(symbol: "drop.fill", tint: Theme.red,
-                             title: "Мониторинг",
-                             text: "Ежедневно проверяйте уровень глюкозы в крови натощак и через 2 часа после еды.",
-                             cta: nil)
-                    FeaturedMemoCard()
+        NavigationStack {
+            ZStack {
+                Theme.appBackground.ignoresSafeArea()
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 16) {
+                        subtitle
+                        InfoCard(symbol: "fork.knife", tint: Theme.green,
+                                 title: "Питание",
+                                 text: "Избегайте простых сахаров, отдавайте предпочтение сложным углеводам и клетчатке.",
+                                 cta: "Подробнее")
+                        InfoCard(symbol: "figure.walk", tint: Theme.purple,
+                                 title: "Активность",
+                                 text: "Регулярная ходьба и умеренные физические упражнения (минимум 30 минут в день).",
+                                 cta: "График")
+                        InfoCard(symbol: "drop.fill", tint: Theme.red,
+                                 title: "Мониторинг",
+                                 text: "Ежедневно проверяйте уровень глюкозы в крови натощак и через 2 часа после еды.",
+                                 cta: nil)
+                        FeaturedMemoCard()
+                    }
+                    .padding(.horizontal, 16)
+                    .padding(.top, 8)
+                    .padding(.bottom, 24)
                 }
-                .padding(.horizontal, 16)
-                .padding(.vertical, 24)
             }
+            .navigationTitle("Информация")
+            .navigationBarTitleDisplayMode(.large)
         }
     }
 
-    private var header: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text("Информация")
-                .font(.system(size: 28, weight: .bold))
-                .foregroundStyle(Theme.textPrimary)
-            Text("Памятка для пациентов с СД 2 типа")
-                .font(.system(size: 15))
-                .foregroundStyle(Theme.textSecondary)
-        }
+    private var subtitle: some View {
+        Text("Памятка для пациентов с СД 2 типа")
+            .font(.system(size: 15))
+            .foregroundStyle(Theme.textSecondary)
     }
 }
 

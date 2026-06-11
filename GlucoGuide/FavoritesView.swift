@@ -4,21 +4,22 @@ struct FavoritesView: View {
     private let items = FavoriteItem.sample
 
     var body: some View {
-        ZStack {
-            Theme.appBackground.ignoresSafeArea()
-            ScrollView {
-                VStack(alignment: .leading, spacing: 12) {
-                    Text("Избранное")
-                        .font(.system(size: 28, weight: .bold))
-                        .foregroundStyle(Theme.textPrimary)
-                        .padding(.bottom, 12)
-                    ForEach(items) { item in
-                        FavoriteRow(item: item)
+        NavigationStack {
+            ZStack {
+                Theme.appBackground.ignoresSafeArea()
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 12) {
+                        ForEach(items) { item in
+                            FavoriteRow(item: item)
+                        }
                     }
+                    .padding(.horizontal, 16)
+                    .padding(.top, 8)
+                    .padding(.bottom, 24)
                 }
-                .padding(.horizontal, 16)
-                .padding(.vertical, 24)
             }
+            .navigationTitle("Избранное")
+            .navigationBarTitleDisplayMode(.large)
         }
     }
 }

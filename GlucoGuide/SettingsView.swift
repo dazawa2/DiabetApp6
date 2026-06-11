@@ -4,20 +4,22 @@ struct SettingsView: View {
     @State private var unit: String = "mmol/L"
 
     var body: some View {
-        ZStack {
-            Theme.appBackground.ignoresSafeArea()
-            ScrollView {
-                VStack(alignment: .leading, spacing: 32) {
-                    Text("Настройки")
-                        .font(.system(size: 28, weight: .bold))
-                        .foregroundStyle(Theme.textPrimary)
-                    profileCard
-                    generalCard
-                    dangerZone
+        NavigationStack {
+            ZStack {
+                Theme.appBackground.ignoresSafeArea()
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 32) {
+                        profileCard
+                        generalCard
+                        dangerZone
+                    }
+                    .padding(.horizontal, 16)
+                    .padding(.top, 8)
+                    .padding(.bottom, 24)
                 }
-                .padding(.horizontal, 16)
-                .padding(.vertical, 16)
             }
+            .navigationTitle("Настройки")
+            .navigationBarTitleDisplayMode(.large)
         }
     }
 
