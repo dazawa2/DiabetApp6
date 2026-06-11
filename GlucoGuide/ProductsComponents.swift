@@ -97,9 +97,12 @@ struct ProductSection: View {
     private var card: some View {
         VStack(spacing: 0) {
             ForEach(Array(products.enumerated()), id: \.element.id) { index, product in
-                ProductRow(product: product)
+                NavigationLink(destination: ProductDetailView(product: product)) {
+                    ProductRow(product: product)
+                }
+                .buttonStyle(.plain)
                 if index < products.count - 1 {
-                    Divider().overlay(Theme.border)
+                    Divider().overlay(Theme.border).padding(.leading, 80)
                 }
             }
         }
