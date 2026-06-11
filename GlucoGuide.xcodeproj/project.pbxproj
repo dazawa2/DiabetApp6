@@ -9,7 +9,9 @@
 /* Begin PBXBuildFile section */
 		060DF594F8618C7F8524965C /* ProductDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAA247DDFABE35E69192C1C8 /* ProductDetailView.swift */; };
 		0B3E1B8036DFD99F14EFB47D /* ProductsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D933F951B0A7B95D484D318 /* ProductsView.swift */; };
+		25DB5E235E408DA9A4B1EFB2 /* Localization.swift in Sources */ = {isa = PBXBuildFile; fileRef = 495CEE7BFAC518AA01D831E8 /* Localization.swift */; };
 		29ABB281A1251AF523C2639A /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 4141AAA5D188D38A383B6F5F /* LaunchScreen.storyboard */; };
+		387AE820D82738BA461AC29E /* TranslationsMore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E9BEB7D6D4C80109370E5C6 /* TranslationsMore.swift */; };
 		5686ECBD555C60F631367610 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05AD856158739F4D93685E1E /* RootView.swift */; };
 		77D605B772FE5D7AD146BABD /* LanguagesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00DAD1EDA524C0DDDC9225BE /* LanguagesView.swift */; };
 		8655BA2368329EE4CC3134A2 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA457E3F878DD1B5A120E3F4 /* SettingsView.swift */; };
@@ -19,6 +21,8 @@
 		CCE76B88E260E7363BADF35F /* InfoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E92CF4F3FDAC4B075E992367 /* InfoView.swift */; };
 		CEAFDB39EC5D68CF36DDDE4E /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74D48EFF2BB2571D42F1388A /* Models.swift */; };
 		DA5BE9670CC2FB0DAD66F211 /* NutritionFilterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2DFB6A11C1B800E01922CCFD /* NutritionFilterView.swift */; };
+		E34A18A93B5B0BD3E9683146 /* Translations.swift in Sources */ = {isa = PBXBuildFile; fileRef = D08F79D08164E24C24EE1B38 /* Translations.swift */; };
+		E67F1E665020D59133A2BBC7 /* TranslationsExtras.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1642C8EE8F5E93EABD6FD45 /* TranslationsExtras.swift */; };
 		EF9489BD657589F35CBFBEBE /* ProductStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F65E1641C3A2F757BF5EC3CC /* ProductStore.swift */; };
 		F2B085340B4830D98351A217 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8E63B73736F8973DBD15C139 /* Assets.xcassets */; };
 		F5503A9F1ED67E6EFC034CB2 /* GlucoGuideApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E28C2253F3202E09D9BC503 /* GlucoGuideApp.swift */; };
@@ -31,6 +35,8 @@
 		1D933F951B0A7B95D484D318 /* ProductsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductsView.swift; sourceTree = "<group>"; };
 		1ED598E4B03565255EBE9271 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		2DFB6A11C1B800E01922CCFD /* NutritionFilterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NutritionFilterView.swift; sourceTree = "<group>"; };
+		495CEE7BFAC518AA01D831E8 /* Localization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Localization.swift; sourceTree = "<group>"; };
+		4E9BEB7D6D4C80109370E5C6 /* TranslationsMore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranslationsMore.swift; sourceTree = "<group>"; };
 		6E28C2253F3202E09D9BC503 /* GlucoGuideApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlucoGuideApp.swift; sourceTree = "<group>"; };
 		701F39C5D5EC2C69D55ABFF4 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		74D48EFF2BB2571D42F1388A /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
@@ -38,8 +44,10 @@
 		87D9F073E8A36C39B80299B7 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		8E63B73736F8973DBD15C139 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		9C88A727B5C0651B777A683B /* FavoritesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesView.swift; sourceTree = "<group>"; };
+		B1642C8EE8F5E93EABD6FD45 /* TranslationsExtras.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranslationsExtras.swift; sourceTree = "<group>"; };
 		BA457E3F878DD1B5A120E3F4 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		BAA247DDFABE35E69192C1C8 /* ProductDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductDetailView.swift; sourceTree = "<group>"; };
+		D08F79D08164E24C24EE1B38 /* Translations.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Translations.swift; sourceTree = "<group>"; };
 		E92CF4F3FDAC4B075E992367 /* InfoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InfoView.swift; sourceTree = "<group>"; };
 		F65E1641C3A2F757BF5EC3CC /* ProductStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductStore.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -63,6 +71,7 @@
 				E92CF4F3FDAC4B075E992367 /* InfoView.swift */,
 				00DAD1EDA524C0DDDC9225BE /* LanguagesView.swift */,
 				4141AAA5D188D38A383B6F5F /* LaunchScreen.storyboard */,
+				495CEE7BFAC518AA01D831E8 /* Localization.swift */,
 				74D48EFF2BB2571D42F1388A /* Models.swift */,
 				2DFB6A11C1B800E01922CCFD /* NutritionFilterView.swift */,
 				BAA247DDFABE35E69192C1C8 /* ProductDetailView.swift */,
@@ -72,6 +81,9 @@
 				05AD856158739F4D93685E1E /* RootView.swift */,
 				BA457E3F878DD1B5A120E3F4 /* SettingsView.swift */,
 				701F39C5D5EC2C69D55ABFF4 /* Theme.swift */,
+				D08F79D08164E24C24EE1B38 /* Translations.swift */,
+				B1642C8EE8F5E93EABD6FD45 /* TranslationsExtras.swift */,
+				4E9BEB7D6D4C80109370E5C6 /* TranslationsMore.swift */,
 			);
 			path = GlucoGuide;
 			sourceTree = "<group>";
@@ -157,6 +169,7 @@
 				F5503A9F1ED67E6EFC034CB2 /* GlucoGuideApp.swift in Sources */,
 				CCE76B88E260E7363BADF35F /* InfoView.swift in Sources */,
 				77D605B772FE5D7AD146BABD /* LanguagesView.swift in Sources */,
+				25DB5E235E408DA9A4B1EFB2 /* Localization.swift in Sources */,
 				CEAFDB39EC5D68CF36DDDE4E /* Models.swift in Sources */,
 				DA5BE9670CC2FB0DAD66F211 /* NutritionFilterView.swift in Sources */,
 				060DF594F8618C7F8524965C /* ProductDetailView.swift in Sources */,
@@ -166,6 +179,9 @@
 				5686ECBD555C60F631367610 /* RootView.swift in Sources */,
 				8655BA2368329EE4CC3134A2 /* SettingsView.swift in Sources */,
 				B5139DD1A4432C05C04AD115 /* Theme.swift in Sources */,
+				E34A18A93B5B0BD3E9683146 /* Translations.swift in Sources */,
+				E67F1E665020D59133A2BBC7 /* TranslationsExtras.swift in Sources */,
+				387AE820D82738BA461AC29E /* TranslationsMore.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

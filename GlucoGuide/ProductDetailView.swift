@@ -78,14 +78,14 @@ struct ProductDetailView: View {
 
     private var giCard: some View {
         VStack(alignment: .leading, spacing: 12) {
-            sectionLabel("Гликемический индекс")
+            sectionLabel(lang.t("giIndex"))
             GIGaugeView(gi: product.gi, level: product.level)
             HStack(spacing: 0) {
-                giScaleItem(label: "Низкий", range: "< 40", color: Theme.green)
+                giScaleItem(label: lang.t("giLow"), range: "< 40", color: Theme.green)
                 Spacer()
-                giScaleItem(label: "Средний", range: "40–69", color: Color(red: 0.85, green: 0.6, blue: 0))
+                giScaleItem(label: lang.t("giMed"), range: "40–69", color: Color(red: 0.85, green: 0.6, blue: 0))
                 Spacer()
-                giScaleItem(label: "Высокий", range: "≥ 70", color: Theme.red)
+                giScaleItem(label: lang.t("giHigh"), range: "≥ 70", color: Theme.red)
             }
             .padding(.top, 4)
         }
@@ -109,19 +109,19 @@ struct ProductDetailView: View {
         let n = product.nutrition
         return VStack(alignment: .leading, spacing: 12) {
             HStack {
-                sectionLabel("Питательная ценность")
+                sectionLabel(lang.t("nutrition"))
                 Spacer()
-                Text("на \(n.serving)")
+                Text("\(lang.t("per")) \(n.serving)")
                     .font(.system(size: 13))
                     .foregroundStyle(Theme.textSecondary)
             }
             LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
-                NutrientTile(label: "Калории", value: "\(n.calories)", unit: "ккал", color: Theme.brightBlue)
-                NutrientTile(label: "Углеводы", value: String(format: "%.1f", n.carbs), unit: "г", color: Theme.purple)
-                NutrientTile(label: "Белки", value: String(format: "%.1f", n.protein), unit: "г", color: Theme.blue)
-                NutrientTile(label: "Жиры", value: String(format: "%.1f", n.fat), unit: "г", color: Color(red: 0.85, green: 0.6, blue: 0))
-                NutrientTile(label: "Клетчатка", value: String(format: "%.1f", n.fiber), unit: "г", color: Theme.green)
-                NutrientTile(label: "Сахара", value: String(format: "%.1f", n.sugar), unit: "г", color: Theme.red)
+                NutrientTile(label: lang.t("cal"), value: "\(n.calories)", unit: lang.t("kcal"), color: Theme.brightBlue)
+                NutrientTile(label: lang.t("carbs"), value: String(format: "%.1f", n.carbs), unit: lang.t("g"), color: Theme.purple)
+                NutrientTile(label: lang.t("prot"), value: String(format: "%.1f", n.protein), unit: lang.t("g"), color: Theme.blue)
+                NutrientTile(label: lang.t("fat"), value: String(format: "%.1f", n.fat), unit: lang.t("g"), color: Color(red: 0.85, green: 0.6, blue: 0))
+                NutrientTile(label: lang.t("fiber"), value: String(format: "%.1f", n.fiber), unit: lang.t("g"), color: Theme.green)
+                NutrientTile(label: lang.t("sugar"), value: String(format: "%.1f", n.sugar), unit: lang.t("g"), color: Theme.red)
             }
         }
         .padding(16)
@@ -134,7 +134,7 @@ struct ProductDetailView: View {
 
     private var descriptionCard: some View {
         VStack(alignment: .leading, spacing: 10) {
-            sectionLabel("О продукте")
+            sectionLabel(lang.t("aboutProduct"))
             Text(product.description)
                 .font(.system(size: 15))
                 .foregroundStyle(Theme.textBody)
@@ -155,7 +155,7 @@ struct ProductDetailView: View {
                 Image(systemName: "lightbulb.fill")
                     .font(.system(size: 14))
                     .foregroundStyle(Color(red: 0.85, green: 0.6, blue: 0))
-                sectionLabel("Советы для диабетиков")
+                sectionLabel(lang.t("tips"))
             }
             VStack(alignment: .leading, spacing: 8) {
                 ForEach(product.tips, id: \.self) { tip in
@@ -186,6 +186,7 @@ struct ProductDetailView: View {
 struct GIGaugeView: View {
     let gi: Int
     let level: GILevel
+    @ObservedObject private var lang = Lang.shared
 
     private let maxGI: Double = 100
 
@@ -209,11 +210,11 @@ struct GIGaugeView: View {
                 .frame(height: 12)
             }
             HStack {
-                Text(level == .none ? "Нет данных" : "ГИ = \(gi)")
+                Text(level == .none ? lang.t("noData") : "\(lang.t("gi")) = \(gi)")
                     .font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(level.badgeColor)
                 Spacer()
-                Text("из 100")
+                Text(lang.t("of100"))
                     .font(.system(size: 13))
                     .foregroundStyle(Theme.textSecondary)
             }

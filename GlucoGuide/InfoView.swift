@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct InfoView: View {
+    @ObservedObject private var lang = Lang.shared
+
     var body: some View {
         NavigationStack {
             ZStack {
@@ -9,16 +11,16 @@ struct InfoView: View {
                     VStack(alignment: .leading, spacing: 16) {
                         subtitle
                         InfoCard(symbol: "fork.knife", tint: Theme.green,
-                                 title: "Питание",
-                                 text: "Избегайте простых сахаров, отдавайте предпочтение сложным углеводам и клетчатке.",
-                                 cta: "Подробнее")
+                                 title: lang.t("infoNutrition"),
+                                 text: lang.t("infoNutritionText"),
+                                 cta: lang.t("more"))
                         InfoCard(symbol: "figure.walk", tint: Theme.purple,
-                                 title: "Активность",
-                                 text: "Регулярная ходьба и умеренные физические упражнения (минимум 30 минут в день).",
-                                 cta: "График")
+                                 title: lang.t("infoActivity"),
+                                 text: lang.t("infoActivityText"),
+                                 cta: lang.t("schedule"))
                         InfoCard(symbol: "drop.fill", tint: Theme.red,
-                                 title: "Мониторинг",
-                                 text: "Ежедневно проверяйте уровень глюкозы в крови натощак и через 2 часа после еды.",
+                                 title: lang.t("infoMonitor"),
+                                 text: lang.t("infoMonitorText"),
                                  cta: nil)
                         FeaturedMemoCard()
                     }
@@ -27,13 +29,13 @@ struct InfoView: View {
                     .padding(.bottom, 24)
                 }
             }
-            .navigationTitle("Информация")
+            .navigationTitle(lang.t("tabInfo"))
             .navigationBarTitleDisplayMode(.large)
         }
     }
 
     private var subtitle: some View {
-        Text("Памятка для пациентов с СД 2 типа")
+        Text(lang.t("infoSubtitle"))
             .font(.system(size: 15))
             .foregroundStyle(Theme.textSecondary)
     }
@@ -77,15 +79,17 @@ struct InfoCard: View {
 }
 
 struct FeaturedMemoCard: View {
+    @ObservedObject private var lang = Lang.shared
+
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Image(systemName: "heart.text.square.fill")
                 .font(.system(size: 40))
                 .foregroundStyle(.white)
-            Text("Ваша цель — контроль")
+            Text(lang.t("goalTitle"))
                 .font(.system(size: 22, weight: .semibold))
                 .foregroundStyle(.white)
-            Text("Соблюдение простых правил поможет вам вести активный и здоровый образ жизни без осложнений.")
+            Text(lang.t("goalText"))
                 .font(.system(size: 15))
                 .foregroundStyle(.white.opacity(0.95))
         }

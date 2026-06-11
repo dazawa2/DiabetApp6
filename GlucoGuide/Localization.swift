@@ -3,7 +3,7 @@ import SwiftUI
 /// Runtime localization manager. Changing `code` instantly re-renders
 /// all views that observe `Lang.shared`.
 final class Lang: ObservableObject {
-    static let shared = Lang()
+    @MainActor static let shared = Lang()
 
     @Published var code: String {
         didSet { UserDefaults.standard.set(code, forKey: "appLanguage") }
