@@ -88,17 +88,35 @@ struct Product: Identifiable {
     let nutrition: Nutrition
     let description: String
     let tips: [String]
+    /// Localised name keyed by ISO language code, e.g. ["en":"Broccoli","de":"Brokkoli"]
+    let nameI18n: [String: String]
+    /// Localised description keyed by ISO language code
+    let descI18n: [String: String]
 
     var giText: String { "ГИ: \(gi) (\(level.rawValue))" }
 
+    /// Returns the product name in the currently selected language, falls back to Russian.
+    func localizedName(_ langCode: String) -> String {
+        if langCode == "ru" { return name }
+        return nameI18n[langCode] ?? name
+    }
+
+    /// Returns the product description in the currently selected language, falls back to Russian.
+    func localizedDesc(_ langCode: String) -> String {
+        if langCode == "ru" { return description }
+        return descI18n[langCode] ?? description
+    }
+
     // Convenience init for local sample data
     init(name: String, gi: Int, level: GILevel, symbol: String, symbolColor: Color,
-         category: Category, nutrition: Nutrition, description: String, tips: [String]) {
+         category: Category, nutrition: Nutrition, description: String, tips: [String],
+         nameI18n: [String: String] = [:], descI18n: [String: String] = [:]) {
         self.id = UUID()
         self.name = name; self.gi = gi; self.level = level
         self.symbol = symbol; self.symbolColor = symbolColor
         self.category = category; self.nutrition = nutrition
         self.description = description; self.tips = tips
+        self.nameI18n = nameI18n; self.descI18n = descI18n
     }
 
     // Init from Supabase row
@@ -120,6 +138,8 @@ struct Product: Identifiable {
         var t: [String] = [row.tip1, row.tip2]
         if let t3 = row.tip3 { t.append(t3) }
         self.tips = t
+        self.nameI18n = row.name_i18n ?? [:]
+        self.descI18n = row.desc_i18n ?? [:]
     }
 }
 
@@ -144,6 +164,8 @@ struct ProductDTO: Decodable, Identifiable {
     let tip1: String
     let tip2: String
     let tip3: String?
+    let name_i18n: [String: String]?
+    let desc_i18n: [String: String]?
 }
 
 // MARK: - Color from DB string

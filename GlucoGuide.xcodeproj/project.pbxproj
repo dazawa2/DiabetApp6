@@ -125,6 +125,11 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					916981FA8132E4DEDD70374C = {
+						DevelopmentTeam = HYG857Z4NU;
+					};
+				};
 			};
 			buildConfigurationList = AB0AF561CAB952D4CABCC404 /* Build configuration list for PBXProject "GlucoGuide" */;
 			compatibilityVersion = "Xcode 14.0";
@@ -214,6 +219,7 @@
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = HYG857Z4NU;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_NAME = GlucoGuide;
 				SDKROOT = iphoneos;
@@ -230,6 +236,7 @@
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = HYG857Z4NU;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_NAME = GlucoGuide;
 				SDKROOT = iphoneos;

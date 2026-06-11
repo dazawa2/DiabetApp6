@@ -14,7 +14,7 @@ final class ProductStore: ObservableObject {
         isLoading = true
         errorMessage = nil
         do {
-            let url = URL(string: "\(baseURL)/rest/v1/products?order=name")!
+            let url = URL(string: "\(baseURL)/rest/v1/products?select=id,name,gi,gi_level,symbol,symbol_color,category,calories,carbs,protein,fat,fiber,sugar,serving,description,tip1,tip2,tip3,name_i18n,desc_i18n&order=name")!
             var request = URLRequest(url: url)
             request.setValue("Bearer \(anonKey)", forHTTPHeaderField: "Authorization")
             request.setValue(anonKey, forHTTPHeaderField: "apikey")

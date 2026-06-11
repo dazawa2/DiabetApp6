@@ -131,7 +131,7 @@ struct ProductRow: View {
         HStack(spacing: 16) {
             iconChip
             VStack(alignment: .leading, spacing: 0) {
-                Text(product.name)
+                Text(product.localizedName(lang.code))
                     .font(.system(size: 17))
                     .foregroundStyle(Theme.textPrimary)
                 Text(giLine)

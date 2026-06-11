@@ -44,7 +44,7 @@ struct ProductDetailView: View {
                             .foregroundStyle(product.symbolColor)
                     )
                 VStack(spacing: 6) {
-                    Text(product.name)
+                    Text(product.localizedName(lang.code))
                         .font(.system(size: 28, weight: .bold))
                         .foregroundStyle(Theme.textPrimary)
                     Text(lang.t(product.category.locKey))
@@ -135,7 +135,7 @@ struct ProductDetailView: View {
     private var descriptionCard: some View {
         VStack(alignment: .leading, spacing: 10) {
             sectionLabel(lang.t("aboutProduct"))
-            Text(product.description)
+            Text(product.localizedDesc(lang.code))
                 .font(.system(size: 15))
                 .foregroundStyle(Theme.textBody)
                 .lineSpacing(4)
