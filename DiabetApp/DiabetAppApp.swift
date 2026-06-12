@@ -1,4 +1,5 @@
 import SwiftUI
+import SwiftData
 
 @main
 struct GlucoGuideApp: App {
@@ -9,5 +10,6 @@ struct GlucoGuideApp: App {
             RootView()
                 .preferredColorScheme(isDarkMode ? .dark : .light)
         }
+        .modelContainer(for: FavoriteProduct.self)
     }
 }

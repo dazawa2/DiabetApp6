@@ -75,6 +75,10 @@ enum Theme {
         UIColor(red: 0.729, green: 0.102, blue: 0.102, alpha: 1),
         UIColor(red: 1, green: 0.45, blue: 0.45, alpha: 1)
     )
+    static let orange = dynamic(
+        UIColor(red: 0.85, green: 0.45, blue: 0.0, alpha: 1),
+        UIColor(red: 1.0, green: 0.65, blue: 0.2, alpha: 1)
+    )
 
     // Strokes
     static let border = dynamic(

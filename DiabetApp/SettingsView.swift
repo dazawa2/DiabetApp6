@@ -58,7 +58,7 @@ struct SettingsView: View {
             Divider().overlay(Theme.border)
             languageRow
             Divider().overlay(Theme.border)
-            SettingsRow(symbol: "info.circle.fill", tint: Theme.iconChip, iconColor: Theme.textBody, title: lang.t("aboutApp"))
+            aboutAppRow
         }
         .background(Theme.card)
         .clipShape(RoundedRectangle(cornerRadius: Theme.smallRadius))
@@ -92,6 +92,28 @@ struct SettingsView: View {
                 Text(AppLanguages.nativeName(for: lang.code))
                     .font(.system(size: 15))
                     .foregroundStyle(Theme.textSecondary)
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(Theme.textSecondary)
+            }
+            .padding(16)
+        }
+        .buttonStyle(.plain)
+    }
+
+    private var aboutAppRow: some View {
+        NavigationLink { AboutAppView() } label: {
+            HStack(spacing: 16) {
+                RoundedRectangle(cornerRadius: 8)
+                    .fill(Theme.iconChip)
+                    .frame(width: 32, height: 32)
+                    .overlay(Image(systemName: "info.circle.fill")
+                        .font(.system(size: 15))
+                        .foregroundStyle(Theme.textBody))
+                Text(lang.t("aboutApp"))
+                    .font(.system(size: 17))
+                    .foregroundStyle(Theme.textPrimary)
+                Spacer()
                 Image(systemName: "chevron.right")
                     .font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(Theme.textSecondary)

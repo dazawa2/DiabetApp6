@@ -9,6 +9,9 @@ enum Translations {
         for (code, dict) in extras {
             t[code] = (t[code] ?? [:]).merging(dict) { _, new in new }
         }
+        for (code, dict) in favAboutExtras {
+            t[code] = (t[code] ?? [:]).merging(dict) { _, new in new }
+        }
         return t
     }()
 

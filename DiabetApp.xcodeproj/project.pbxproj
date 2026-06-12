@@ -11,7 +11,10 @@
 		122B3AB2EE980D8BD7F5F21B /* NutritionFilterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E738DCA4EB0C8DDF80AA685C /* NutritionFilterView.swift */; };
 		17BF920342F82819B5460281 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 3DDC3F12913B8A1C6A7652A6 /* LaunchScreen.storyboard */; };
 		19243E30DB17D4C054C77D03 /* TranslationsExtras.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6841BF3FAF169E3F12D40FCD /* TranslationsExtras.swift */; };
+		1D3CE0DF453EA39623CF8000 /* AboutAppView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9DAC7E775D184AE4FC145E9 /* AboutAppView.swift */; };
 		2B1146CD4A2991F96C582F86 /* ProductsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F773D765BD18E94A2E218CBF /* ProductsView.swift */; };
+		314D6CE404A7054F33ED0420 /* TranslationsFavAbout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BBD1B66142BCF9F10F25C1B /* TranslationsFavAbout.swift */; };
+		3A12CCA4E9A467B5193D51AA /* FavoriteProduct.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AE70EB9C33C17D835CEA58D /* FavoriteProduct.swift */; };
 		3B65666D6B8FEE90C779E2F7 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6297C35AAC1785952CF6FC47 /* SettingsView.swift */; };
 		3D12E1AF659EBBA594403C83 /* Localization.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77822B6A5635987C6168B7FF /* Localization.swift */; };
 		506BC0331B1320E0CAA10D6E /* InfoTranslations.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1460A4DD838F681291AEE65E /* InfoTranslations.swift */; };
@@ -31,10 +34,12 @@
 
 /* Begin PBXFileReference section */
 		0091D634BDEC3FB8C65A227F /* TranslationsMore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranslationsMore.swift; sourceTree = "<group>"; };
+		0BBD1B66142BCF9F10F25C1B /* TranslationsFavAbout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranslationsFavAbout.swift; sourceTree = "<group>"; };
 		10A260E33D24EE01F22E62DB /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 		1183D43D2DD9981A355C804B /* DiabetApp.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = DiabetApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		1460A4DD838F681291AEE65E /* InfoTranslations.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InfoTranslations.swift; sourceTree = "<group>"; };
 		19FECD04E62ACDAEF6594F3D /* LanguagesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguagesView.swift; sourceTree = "<group>"; };
+		1AE70EB9C33C17D835CEA58D /* FavoriteProduct.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteProduct.swift; sourceTree = "<group>"; };
 		342D70902D6C0FF244C04E18 /* ProductStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductStore.swift; sourceTree = "<group>"; };
 		57C224D052D71E91E9B26160 /* FavoritesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesView.swift; sourceTree = "<group>"; };
 		6297C35AAC1785952CF6FC47 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
@@ -50,6 +55,7 @@
 		A0F4EDB8F45FE5A2E7F7405B /* InfoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InfoView.swift; sourceTree = "<group>"; };
 		B0E3CE32780E18C7C310C31C /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		E738DCA4EB0C8DDF80AA685C /* NutritionFilterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NutritionFilterView.swift; sourceTree = "<group>"; };
+		E9DAC7E775D184AE4FC145E9 /* AboutAppView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutAppView.swift; sourceTree = "<group>"; };
 		F773D765BD18E94A2E218CBF /* ProductsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductsView.swift; sourceTree = "<group>"; };
 		FC5FDAC7CC033FED669A3CC2 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -74,8 +80,10 @@
 		9DD1369152F2E84C8AD5EF26 /* DiabetApp */ = {
 			isa = PBXGroup;
 			children = (
+				E9DAC7E775D184AE4FC145E9 /* AboutAppView.swift */,
 				7E258A508BED2B5E068BEE9E /* Assets.xcassets */,
 				6B54823DFFCF9000BD526531 /* DiabetAppApp.swift */,
+				1AE70EB9C33C17D835CEA58D /* FavoriteProduct.swift */,
 				57C224D052D71E91E9B26160 /* FavoritesView.swift */,
 				7F5480C66217067A01FC4F9E /* Info.plist */,
 				1460A4DD838F681291AEE65E /* InfoTranslations.swift */,
@@ -94,6 +102,7 @@
 				B0E3CE32780E18C7C310C31C /* Theme.swift */,
 				8792A0F8B94041044BE9F0E1 /* Translations.swift */,
 				6841BF3FAF169E3F12D40FCD /* TranslationsExtras.swift */,
+				0BBD1B66142BCF9F10F25C1B /* TranslationsFavAbout.swift */,
 				0091D634BDEC3FB8C65A227F /* TranslationsMore.swift */,
 			);
 			path = DiabetApp;
@@ -173,7 +182,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1D3CE0DF453EA39623CF8000 /* AboutAppView.swift in Sources */,
 				9AD81C8002CEAA176BAECD2A /* DiabetAppApp.swift in Sources */,
+				3A12CCA4E9A467B5193D51AA /* FavoriteProduct.swift in Sources */,
 				C9DB70CC0D2C29774079CDFA /* FavoritesView.swift in Sources */,
 				506BC0331B1320E0CAA10D6E /* InfoTranslations.swift in Sources */,
 				DC86FBD82C2D55A075357370 /* InfoView.swift in Sources */,
@@ -190,6 +201,7 @@
 				F68AB12709968C0C9B9FCCD3 /* Theme.swift in Sources */,
 				F54084CCA995D1BF562E38A4 /* Translations.swift in Sources */,
 				19243E30DB17D4C054C77D03 /* TranslationsExtras.swift in Sources */,
+				314D6CE404A7054F33ED0420 /* TranslationsFavAbout.swift in Sources */,
 				07A782894BCADB534FCC9CF1 /* TranslationsMore.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
