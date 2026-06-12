@@ -102,9 +102,10 @@ struct LanguagesView: View {
             withAnimation(.easeInOut(duration: 0.15)) { lang.code = language.id }
         } label: {
             HStack(spacing: 14) {
-                // Real PNG flag from CDN — no background
-                FlagImage(countryCode: language.countryCode, size: 30)
-                    .padding(.leading, 2)
+                // Emoji flag — no network, instant rendering
+                Text(AppLanguages.emojiFlag(countryCode: language.countryCode))
+                    .font(.system(size: 28))
+                    .frame(width: 40, height: 32)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(language.name)
                         .font(.system(size: 17))

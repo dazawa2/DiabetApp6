@@ -1,9 +1,13 @@
 import Foundation
 
-/// New keys for Favorites and About App screens — all 19 languages.
+/// New keys for Favorites, About App, and Contact screens — all 19 languages.
 extension Translations {
     static let favAboutExtras: [String: [String: String]] = [
         "ru": [
+            // Contact
+            "contactDev": "Связь с разработчиком",
+            "contactEmail": "E-mail поддержки",
+            "contactTelegram": "Telegram",
             // Favorites
             "favEmptyTitle": "Нет избранного",
             "favEmptyMsg": "Добавьте продукты, которые вам нравятся, нажав на кнопку «+».",
@@ -27,6 +31,9 @@ extension Translations {
             "aboutDisclaimer": "Приложение предназначено только для информационных целей и не является заменой консультации врача. Всегда обращайтесь к специалисту по вопросам лечения."
         ],
         "en": [
+            "contactDev": "Contact Developer",
+            "contactEmail": "Support Email",
+            "contactTelegram": "Telegram",
             "favEmptyTitle": "No favorites yet",
             "favEmptyMsg": "Add products you like by tapping the '+' button.",
             "favAdd": "Add product",
@@ -48,6 +55,9 @@ extension Translations {
             "aboutDisclaimer": "This app is for informational purposes only and is not a substitute for medical advice. Always consult a healthcare professional for treatment questions."
         ],
         "es": [
+            "contactDev": "Contactar al desarrollador",
+            "contactEmail": "Correo de soporte",
+            "contactTelegram": "Telegram",
             "favEmptyTitle": "Sin favoritos aún",
             "favEmptyMsg": "Agrega productos que te gusten tocando el botón '+'.",
             "favAdd": "Agregar producto",
@@ -69,6 +79,9 @@ extension Translations {
             "aboutDisclaimer": "Esta aplicación es solo informativa y no reemplaza la consulta médica. Siempre consulte a un profesional de la salud."
         ],
         "de": [
+            "contactDev": "Entwickler kontaktieren",
+            "contactEmail": "Support-E-Mail",
+            "contactTelegram": "Telegram",
             "favEmptyTitle": "Keine Favoriten",
             "favEmptyMsg": "Fügen Sie Produkte hinzu, die Ihnen gefallen, indem Sie auf '+' tippen.",
             "favAdd": "Produkt hinzufügen",
@@ -90,6 +103,9 @@ extension Translations {
             "aboutDisclaimer": "Diese App dient nur zu Informationszwecken und ersetzt keine ärztliche Beratung. Wenden Sie sich bei Behandlungsfragen stets an einen Arzt."
         ],
         "fr": [
+            "contactDev": "Contacter le développeur",
+            "contactEmail": "E-mail support",
+            "contactTelegram": "Telegram",
             "favEmptyTitle": "Pas encore de favoris",
             "favEmptyMsg": "Ajoutez des produits en appuyant sur le bouton '+'.",
             "favAdd": "Ajouter un produit",
@@ -111,6 +127,9 @@ extension Translations {
             "aboutDisclaimer": "Cette application est uniquement à titre informatif et ne remplace pas un avis médical. Consultez toujours un professionnel de santé."
         ],
         "it": [
+            "contactDev": "Contatta lo sviluppatore",
+            "contactEmail": "Email supporto",
+            "contactTelegram": "Telegram",
             "favEmptyTitle": "Nessun preferito",
             "favEmptyMsg": "Aggiungi i prodotti che ti piacciono toccando il pulsante '+'.",
             "favAdd": "Aggiungi prodotto",
@@ -132,6 +151,9 @@ extension Translations {
             "aboutDisclaimer": "Questa app è solo a scopo informativo e non sostituisce il parere medico. Consultare sempre un medico per domande sul trattamento."
         ],
         "pt": [
+            "contactDev": "Contatar desenvolvedor",
+            "contactEmail": "E-mail de suporte",
+            "contactTelegram": "Telegram",
             "favEmptyTitle": "Sem favoritos ainda",
             "favEmptyMsg": "Adicione produtos tocando no botão '+'.",
             "favAdd": "Adicionar produto",
@@ -153,6 +175,9 @@ extension Translations {
             "aboutDisclaimer": "Este aplicativo é apenas para fins informativos e não substitui aconselhamento médico. Sempre consulte um profissional de saúde."
         ],
         "zh": [
+            "contactDev": "联系开发者",
+            "contactEmail": "支持邮箱",
+            "contactTelegram": "Telegram",
             "favEmptyTitle": "暂无收藏",
             "favEmptyMsg": "点击「+」按钮添加您喜欢的产品。",
             "favAdd": "添加产品",
@@ -174,6 +199,9 @@ extension Translations {
             "aboutDisclaimer": "本应用仅供参考，不能替代医疗建议。如有治疗问题，请咨询医疗专业人员。"
         ],
         "ja": [
+            "contactDev": "開発者に連絡",
+            "contactEmail": "サポートメール",
+            "contactTelegram": "Telegram",
             "favEmptyTitle": "お気に入りがありません",
             "favEmptyMsg": "「+」ボタンをタップして好きな商品を追加しましょう。",
             "favAdd": "商品を追加",
@@ -195,6 +223,9 @@ extension Translations {
             "aboutDisclaimer": "このアプリは情報提供のみを目的としており、医療アドバイスの代替にはなりません。治療については医療専門家にご相談ください。"
         ],
         "ko": [
+            "contactDev": "개발자에게 연락",
+            "contactEmail": "지원 이메일",
+            "contactTelegram": "Telegram",
             "favEmptyTitle": "즐겨찾기 없음",
             "favEmptyMsg": "'+' 버튼을 눌러 좋아하는 제품을 추가하세요.",
             "favAdd": "제품 추가",
@@ -216,6 +247,9 @@ extension Translations {
             "aboutDisclaimer": "이 앱은 정보 제공 목적으로만 사용되며 의료 조언을 대체하지 않습니다. 치료 관련 질문은 의료 전문가에게 문의하세요."
         ],
         "ar": [
+            "contactDev": "التواصل مع المطور",
+            "contactEmail": "بريد الدعم",
+            "contactTelegram": "Telegram",
             "favEmptyTitle": "لا توجد مفضلات",
             "favEmptyMsg": "أضف المنتجات المفضلة بالضغط على زر '+'.",
             "favAdd": "إضافة منتج",
@@ -237,6 +271,9 @@ extension Translations {
             "aboutDisclaimer": "هذا التطبيق لأغراض معلوماتية فقط ولا يُغني عن الاستشارة الطبية. استشر دائمًا متخصصًا في الرعاية الصحية."
         ],
         "tr": [
+            "contactDev": "Geliştiriciyle iletişim",
+            "contactEmail": "Destek e-postası",
+            "contactTelegram": "Telegram",
             "favEmptyTitle": "Henüz favori yok",
             "favEmptyMsg": "'+' düğmesine dokunarak beğendiğiniz ürünleri ekleyin.",
             "favAdd": "Ürün ekle",
@@ -258,6 +295,9 @@ extension Translations {
             "aboutDisclaimer": "Bu uygulama yalnızca bilgilendirme amaçlıdır ve tıbbi tavsiyenin yerini tutmaz. Tedavi sorularında daima bir sağlık uzmanına danışın."
         ],
         "pl": [
+            "contactDev": "Skontaktuj z deweloperem",
+            "contactEmail": "E-mail wsparcia",
+            "contactTelegram": "Telegram",
             "favEmptyTitle": "Brak ulubionych",
             "favEmptyMsg": "Dodaj produkty, które lubisz, naciskając przycisk '+'.",
             "favAdd": "Dodaj produkt",
@@ -279,6 +319,9 @@ extension Translations {
             "aboutDisclaimer": "Ta aplikacja służy wyłącznie celom informacyjnym i nie zastępuje porady lekarskiej. Zawsze konsultuj się ze specjalistą."
         ],
         "uk": [
+            "contactDev": "Зв'язатися з розробником",
+            "contactEmail": "Email підтримки",
+            "contactTelegram": "Telegram",
             "favEmptyTitle": "Немає обраного",
             "favEmptyMsg": "Додайте продукти, натиснувши кнопку «+».",
             "favAdd": "Додати продукт",
@@ -300,6 +343,9 @@ extension Translations {
             "aboutDisclaimer": "Застосунок призначений лише для інформаційних цілей і не замінює медичну консультацію. Завжди звертайтесь до лікаря."
         ],
         "nl": [
+            "contactDev": "Contact ontwikkelaar",
+            "contactEmail": "Ondersteuning e-mail",
+            "contactTelegram": "Telegram",
             "favEmptyTitle": "Geen favorieten",
             "favEmptyMsg": "Voeg producten toe door op de '+'-knop te tikken.",
             "favAdd": "Product toevoegen",
@@ -321,6 +367,9 @@ extension Translations {
             "aboutDisclaimer": "Deze app is alleen voor informatieve doeleinden en vervangt geen medisch advies. Raadpleeg altijd een zorgprofessional."
         ],
         "sv": [
+            "contactDev": "Kontakta utvecklaren",
+            "contactEmail": "Support-e-post",
+            "contactTelegram": "Telegram",
             "favEmptyTitle": "Inga favoriter",
             "favEmptyMsg": "Lägg till produkter du gillar genom att trycka på '+'.",
             "favAdd": "Lägg till produkt",
@@ -342,6 +391,9 @@ extension Translations {
             "aboutDisclaimer": "Appen är endast avsedd för informationsändamål och ersätter inte medicinsk rådgivning. Rådfråga alltid en sjukvårdspersonal."
         ],
         "hi": [
+            "contactDev": "डेवलपर से संपर्क करें",
+            "contactEmail": "सहायता ईमेल",
+            "contactTelegram": "Telegram",
             "favEmptyTitle": "कोई पसंदीदा नहीं",
             "favEmptyMsg": "'+' बटन दबाकर अपने पसंदीदा उत्पाद जोड़ें।",
             "favAdd": "उत्पाद जोड़ें",
@@ -363,6 +415,9 @@ extension Translations {
             "aboutDisclaimer": "यह ऐप केवल सूचनात्मक उद्देश्यों के लिए है और चिकित्सा सलाह का विकल्प नहीं है। उपचार के लिए हमेशा किसी स्वास्थ्य विशेषज्ञ से परामर्श करें।"
         ],
         "el": [
+            "contactDev": "Επικοινωνία με τον προγραμματιστή",
+            "contactEmail": "Email υποστήριξης",
+            "contactTelegram": "Telegram",
             "favEmptyTitle": "Δεν υπάρχουν αγαπημένα",
             "favEmptyMsg": "Προσθέστε προϊόντα πατώντας το κουμπί '+'.",
             "favAdd": "Προσθήκη προϊόντος",
@@ -384,6 +439,9 @@ extension Translations {
             "aboutDisclaimer": "Αυτή η εφαρμογή είναι μόνο για ενημερωτικούς σκοπούς και δεν αντικαθιστά ιατρική συμβουλή. Συμβουλευτείτε πάντα έναν επαγγελματία υγείας."
         ],
         "cs": [
+            "contactDev": "Kontaktovat vývojáře",
+            "contactEmail": "E-mail podpory",
+            "contactTelegram": "Telegram",
             "favEmptyTitle": "Žádné oblíbené",
             "favEmptyMsg": "Přidejte produkty, které máte rádi, klepnutím na '+'.",
             "favAdd": "Přidat produkt",
